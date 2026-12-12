@@ -75,12 +75,18 @@ enum Code : int {
   CODE_STREAM_INACTIVE = 21,
   CODE_COMMAND_UNKNOWN = 22,
   CODE_QUERY_UNKNOWN = 23,
+  CODE_STREAM_MEMBER_KEY = 24,
+  CODE_STREAM_MEMBER_OFFERED = 25,
+  CODE_STREAM_MEMBER_UNKNOWN = 26,
+  CODE_STREAM_MEMBER_MAX_FRAME = 27,
+  CODE_STREAM_MEMBER_LABEL = 28,
+  CODE_STREAM_FAMILY_FULL = 29,
   Code_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   Code_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool Code_IsValid(int value);
 constexpr Code Code_MIN = CODE_UNSPECIFIED;
-constexpr Code Code_MAX = CODE_QUERY_UNKNOWN;
+constexpr Code Code_MAX = CODE_STREAM_FAMILY_FULL;
 constexpr int Code_ARRAYSIZE = Code_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* Code_descriptor();

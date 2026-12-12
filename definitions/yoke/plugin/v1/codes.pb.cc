@@ -34,8 +34,8 @@ static constexpr ::_pb::Message* const* file_default_instances = nullptr;
 
 const char descriptor_table_protodef_yoke_2fplugin_2fv1_2fcodes_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\032yoke/plugin/v1/codes.proto\022\016yoke.plugi"
-  "n.v1\032 google/protobuf/descriptor.proto*\275"
-  "\013\n\004Code\022\024\n\020CODE_UNSPECIFIED\020\000\022K\n#CODE_AD"
+  "n.v1\032 google/protobuf/descriptor.proto*\221"
+  "\016\n\004Code\022\024\n\020CODE_UNSPECIFIED\020\000\022K\n#CODE_AD"
   "MISSION_STRUCTURAL_MALFORMED\020\001\032\"\202\265\030\036admi"
   "ssion.structural.malformed\022Q\n&CODE_ADMIS"
   "SION_IDENTITY_UNKNOWN_PLUGIN\020\002\032%\202\265\030!admi"
@@ -71,17 +71,26 @@ const char descriptor_table_protodef_yoke_2fplugin_2fv1_2fcodes_2eproto[] PROTOB
   "pe.undeclared\022-\n\024CODE_STREAM_INACTIVE\020\025\032"
   "\023\202\265\030\017stream.inactive\022-\n\024CODE_COMMAND_UNK"
   "NOWN\020\026\032\023\202\265\030\017command.unknown\022)\n\022CODE_QUER"
-  "Y_UNKNOWN\020\027\032\021\202\265\030\rquery.unknown:1\n\004code\022!"
-  ".google.protobuf.EnumValueOptions\030\320\206\003 \001("
-  "\tB<Z:github.com/yoke-project/yoke/proto/"
-  "yoke/plugin/v1;pluginv1b\006proto3"
+  "Y_UNKNOWN\020\027\032\021\202\265\030\rquery.unknown\0221\n\026CODE_S"
+  "TREAM_MEMBER_KEY\020\030\032\025\202\265\030\021stream.member.ke"
+  "y\0229\n\032CODE_STREAM_MEMBER_OFFERED\020\031\032\031\202\265\030\025s"
+  "tream.member.offered\0229\n\032CODE_STREAM_MEMB"
+  "ER_UNKNOWN\020\032\032\031\202\265\030\025stream.member.unknown\022"
+  "=\n\034CODE_STREAM_MEMBER_MAX_FRAME\020\033\032\033\202\265\030\027s"
+  "tream.member.max_frame\0225\n\030CODE_STREAM_ME"
+  "MBER_LABEL\020\034\032\027\202\265\030\023stream.member.label\0223\n"
+  "\027CODE_STREAM_FAMILY_FULL\020\035\032\026\202\265\030\022stream.f"
+  "amily.full:1\n\004code\022!.google.protobuf.Enu"
+  "mValueOptions\030\320\206\003 \001(\tB<Z:github.com/yoke"
+  "-project/yoke/proto/yoke/plugin/v1;plugi"
+  "nv1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_yoke_2fplugin_2fv1_2fcodes_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2fdescriptor_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_yoke_2fplugin_2fv1_2fcodes_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_yoke_2fplugin_2fv1_2fcodes_2eproto = {
-    false, false, 1671, descriptor_table_protodef_yoke_2fplugin_2fv1_2fcodes_2eproto,
+    false, false, 2011, descriptor_table_protodef_yoke_2fplugin_2fv1_2fcodes_2eproto,
     "yoke/plugin/v1/codes.proto",
     &descriptor_table_yoke_2fplugin_2fv1_2fcodes_2eproto_once, descriptor_table_yoke_2fplugin_2fv1_2fcodes_2eproto_deps, 1, 0,
     schemas, file_default_instances, TableStruct_yoke_2fplugin_2fv1_2fcodes_2eproto::offsets,
@@ -127,6 +136,12 @@ bool Code_IsValid(int value) {
     case 21:
     case 22:
     case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
       return true;
     default:
       return false;

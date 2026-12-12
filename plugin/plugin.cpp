@@ -136,7 +136,7 @@ class Ring {
     // Maps the ring a descriptor names, for writing, and reads its geometry from its header; null, and the
     // reason, when the memory is not a ring this library writes.
     static std::unique_ptr<Ring> open(int fd, std::string *why) {
-        struct stat info {};
+        struct stat info{};
         if (::fstat(fd, &info) != 0 || info.st_size < static_cast<off_t>(header_size)) {
             *why = "the memory handed is shorter than a ring's header";
             return nullptr;
@@ -342,6 +342,18 @@ std::string Declaration::manifest() const {
             if (s.max_frame > 0) {
                 out << "    max_frame: " << s.max_frame << "\n";
             }
+            if (s.family) {
+                out << "    family: true\n";
+            }
+            if (s.instances > 0) {
+                out << "    instances: " << s.instances << "\n";
+            }
+            if (!s.label.empty()) {
+                out << "    label: " << yaml_quoted(s.label) << "\n";
+            }
+            if (s.stops_unwatched) {
+                out << "    stops_unwatched: true\n";
+            }
         }
     }
     ids(out, "commands", commands);
@@ -404,6 +416,9 @@ struct Unit::State {
     bool ended = false, closing = false;
     Clock::time_point close_by;
     std::map<std::string, std::shared_ptr<Flow>> active;
+    // The declaration's families, by identifier, and the members offered and not withdrawn, by name.
+    std::map<std::string, Stream, std::less<>> families;
+    std::map<std::string, Offered> offered;
 
     // One write at a time, and none once this side of the stream is done.
     std::mutex writing;
@@ -652,6 +667,8 @@ std::unique_ptr<Unit> Unit::start(const Declaration &declaration, const Getenv &
     request.add_transports(pluginv1::Control::Activate::TRANSPORT_SHARED_OBJECT);
     request.add_transports(pluginv1::Control::Activate::TRANSPORT_ORDERED_STREAM);
     request.add_transports(pluginv1::Control::Activate::TRANSPORT_FRAMED_STREAM);
+    // This library offers a family's members, so a Manifest may declare a family.
+    request.set_families(true);
     // The surface the registration claims: the declaration again, from the same value.
     auto *claimed = request.mutable_declared();
     for (const auto &c : declaration.capabilities) {
@@ -689,6 +706,11 @@ std::unique_ptr<Unit> Unit::start(const Declaration &declaration, const Getenv &
         s.interval = std::chrono::seconds(i.seconds()) + std::chrono::nanoseconds(i.nanos());
     }
     s.envelopes = std::make_unique<Envelopes>(response.session_id());
+    for (const auto &stream : declaration.streams) {
+        if (stream.family) {
+            s.families.emplace(stream.id, stream);
+        }
+    }
     s.channel = channel;
     s.listener = listener;
     s.bind = env.bind;
@@ -819,6 +841,134 @@ void Unit::health(unsigned grade, std::string_view line) {
     pluginv1::Envelope e;
     *e.mutable_health() = health;
     s.send(e);
+}
+
+namespace {
+
+constexpr std::size_t key_width = 16;
+constexpr std::size_t label_ceiling = 64;
+
+bool key_ok(std::string_view key) {
+    if (key.empty() || key.size() > key_width) {
+        return false;
+    }
+    for (char c : key) {
+        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-')) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool label_ok(std::string_view label) {
+    if (label.size() > label_ceiling) {
+        return false;
+    }
+    for (unsigned char c : label) {
+        if (c < 0x20 || c > 0x7e) {
+            return false;
+        }
+    }
+    return true;
+}
+
+} // namespace
+
+Offered Unit::offer(std::string_view family, std::string_view key, const Offer &o) {
+    State &s = *state_;
+    std::string member = std::string(family) + "." + std::string(key);
+    auto f = s.families.find(family);
+    if (f == s.families.end()) {
+        throw Refusal("scope.undeclared", "the Plugin declares no family " + std::string(family));
+    }
+    const auto &granted = s.admission.granted.streams;
+    if (std::find(granted.begin(), granted.end(), family) == granted.end()) {
+        throw Refusal("scope.withheld", "the family " + std::string(family) + " is declared and not granted");
+    }
+    if (!key_ok(key)) {
+        throw Refusal("stream.member.key", "the key \"" + std::string(key) + "\" is not [a-z0-9-], 1 to " +
+                                               std::to_string(key_width) + " bytes");
+    }
+    const unsigned instances = f->second.instances ? f->second.instances : 8;
+    const std::uint64_t largest = f->second.max_frame ? f->second.max_frame : std::uint64_t{1} << 20;
+    Offered offered{member, std::string(family), std::string(key), o.max_frame ? o.max_frame : largest,
+                    o.label.empty() ? f->second.label : o.label};
+    {
+        std::lock_guard<std::mutex> lock(s.mu);
+        if (s.offered.count(member) > 0) {
+            throw Refusal("stream.member.offered", "the member " + member + " is already offered");
+        }
+        unsigned count = 0;
+        for (const auto &[name, m] : s.offered) {
+            count += m.family == family ? 1 : 0;
+        }
+        if (count >= instances) {
+            throw Refusal("stream.family.full", "the family " + std::string(family) + " already has its " +
+                                                    std::to_string(instances) + " members");
+        }
+        if (o.max_frame > largest) {
+            throw Refusal("stream.member.max_frame",
+                          "the member's largest frame, " + std::to_string(o.max_frame) +
+                              " bytes, is above the family's " + std::to_string(largest));
+        }
+        if (!label_ok(o.label)) {
+            throw Refusal("stream.member.label", "the label \"" + o.label +
+                                                     "\" is not printable ASCII of at most " +
+                                                     std::to_string(label_ceiling) + " bytes");
+        }
+        s.offered.emplace(member, offered);
+    }
+    pluginv1::Envelope e;
+    auto *message = e.mutable_session()->mutable_stream_offer();
+    message->set_family(std::string(family));
+    message->set_key(std::string(key));
+    message->set_max_frame(o.max_frame);
+    message->set_label(o.label);
+    try {
+        s.send(e);
+    } catch (...) {
+        std::lock_guard<std::mutex> lock(s.mu);
+        s.offered.erase(member);
+        throw;
+    }
+    return offered;
+}
+
+void Unit::withdraw(std::string_view family, std::string_view key) {
+    State &s = *state_;
+    std::string member = std::string(family) + "." + std::string(key);
+    std::shared_ptr<Flow> f;
+    bool known = false;
+    {
+        std::lock_guard<std::mutex> lock(s.mu);
+        auto found = s.active.find(member);
+        if (found != s.active.end()) {
+            f = found->second;
+            s.active.erase(found);
+        }
+        known = s.offered.erase(member) > 0;
+    }
+    if (f != nullptr) {
+        ::shutdown(f->fd, SHUT_RDWR);
+    }
+    if (!known) {
+        throw Refusal("stream.member.unknown", "the member " + member + " is not offered");
+    }
+    pluginv1::Envelope e;
+    auto *message = e.mutable_session()->mutable_stream_withdraw();
+    message->set_family(std::string(family));
+    message->set_key(std::string(key));
+    s.send(e);
+}
+
+std::vector<Offered> Unit::offers() const {
+    State &s = *state_;
+    std::lock_guard<std::mutex> lock(s.mu);
+    std::vector<Offered> out;
+    for (const auto &[name, m] : s.offered) {
+        out.push_back(m);
+    }
+    return out;
 }
 
 void Unit::emit(std::string_view stream, std::string_view payload) {

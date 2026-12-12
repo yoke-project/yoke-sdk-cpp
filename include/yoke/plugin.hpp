@@ -34,6 +34,30 @@ struct Stream {
     bool tolerates_reorder = false;
     // The largest payload the stream emits, in bytes; zero is the Core's default, 1 MiB.
     std::uint64_t max_frame = 0;
+    // Makes the stream a kind rather than a stream: its members, `<id>.<key>`, are offered while the unit
+    // runs, with Unit::offer, and each is started and emitted on as any stream.
+    bool family = false;
+    // How many members a family may have offered at once; zero is the Core's default, 8.
+    unsigned instances = 0;
+    // What the data is, as a media type: printable ASCII, at most 64 bytes; the Core never reads it.
+    std::string label = {};
+    // Has the Core stop the stream, or a family's member, when it flows with nobody receiving it.
+    bool stops_unwatched = false;
+};
+
+// A member of a family the unit offered: stream is `<family>.<key>`, the name it is started and emitted
+// on by.
+struct Offered {
+    std::string stream, family, key;
+    std::uint64_t max_frame = 0;
+    std::string label;
+};
+
+// What an offer may narrow: a largest frame no larger than the family's, and a label of its own. Zero
+// and empty keep the family's.
+struct Offer {
+    std::uint64_t max_frame = 0;
+    std::string label = {};
 };
 
 // The kind of the one thing a capability governs: use_query and use_stream are a question and a stream
@@ -214,6 +238,18 @@ class Unit {
     // activation. Only the Core creates a stream's transport, so a stream it has not activated has
     // nowhere to be written, and the library refuses rather than make one.
     void emit(std::string_view stream, std::string_view payload);
+
+    // Makes a member of one of the unit's families: `<family>.<key>`, which a client may then start, and
+    // which is emitted on as any stream once the Core activates it. It is checked here as the Core checks
+    // it, in the same order, and refused with the Core's code; the Core checks it again.
+    Offered offer(std::string_view family, std::string_view key, const Offer &offer = {});
+
+    // Ends a member the unit offered: the name no longer exists, whatever flowed on it stops, and an
+    // emission on it is refused as on any stream not active.
+    void withdraw(std::string_view family, std::string_view key);
+
+    // The members the unit has offered and not withdrawn, in the order of their names.
+    std::vector<Offered> offers() const;
 
     struct State;
 
