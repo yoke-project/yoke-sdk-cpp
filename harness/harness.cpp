@@ -69,6 +69,15 @@ plugin::Declaration declared() {
         d.needs.push_back("secret:token");
         d.rewrites = {"token"};
     }
+    // With `families`, a family of two members that stops when nobody receives it.
+    if (named("families")) {
+        plugin::Stream family{"conformance.fam"};
+        family.family = true;
+        family.instances = 2;
+        family.stops_unwatched = true;
+        d.streams.push_back(family);
+        d.capabilities.push_back({"stream.fam.publish", {plugin::Governs::stream, "conformance.fam"}});
+    }
     return d;
 }
 } // namespace
@@ -206,8 +215,9 @@ struct Harness {
                                    {"withheld", scope(a.withheld)}};
                 return;
             }
-            static const char *const acts[] = {"close", "emit",   "emit-sized", "report-health", "report",
-                                               "ack",   "answer", "fail",       "rewrite"};
+            static const char *const acts[] = {"close",   "emit",  "emit-sized", "report-health",
+                                               "report",  "ack",   "answer",     "fail",
+                                               "rewrite", "offer", "withdraw"};
             bool known = false;
             for (const char *a : acts) {
                 known = known || verb == a;
@@ -262,6 +272,17 @@ struct Harness {
                     return;
                 }
                 plugin::rewrite(path, arg(args, "value"));
+            } else if (verb == "offer") {
+                // A member of a family, with the largest frame and the label the suite names, if it names
+                // them.
+                plugin::Offer o;
+                o.max_frame = args.contains("max_frame") && args["max_frame"].is_number()
+                                  ? args["max_frame"].get<std::uint64_t>()
+                                  : 0;
+                o.label = arg(args, "label");
+                unit->offer(arg(args, "family"), arg(args, "key"), o);
+            } else if (verb == "withdraw") {
+                unit->withdraw(arg(args, "family"), arg(args, "key"));
             } else if (verb == "fail") {
                 // A question or a command the Core sent, failed with a code and a message, correlated to it.
                 unit->fail(arg(args, "about"), arg(args, "code"), arg(args, "message"));
@@ -313,7 +334,7 @@ int serve(const yoke::Getenv &getenv) {
         return 1;
     }
     asked_pipe = h.wake[1];
-    struct sigaction sa {};
+    struct sigaction sa{};
     sa.sa_handler = on_term;
     sigaction(SIGTERM, &sa, nullptr);
 

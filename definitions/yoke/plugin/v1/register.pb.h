@@ -267,6 +267,7 @@ class RegisterRequest final :
     kSdkLineFieldNumber = 7,
     kDeclaredFieldNumber = 8,
     kProtocolFieldNumber = 4,
+    kFamiliesFieldNumber = 10,
   };
   // repeated .yoke.plugin.v1.Control.Activate.Transport transports = 9;
   int transports_size() const;
@@ -396,6 +397,15 @@ class RegisterRequest final :
   void _internal_set_protocol(uint32_t value);
   public:
 
+  // bool families = 10;
+  void clear_families();
+  bool families() const;
+  void set_families(bool value);
+  private:
+  bool _internal_families() const;
+  void _internal_set_families(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:yoke.plugin.v1.RegisterRequest)
  private:
   class _Internal;
@@ -414,6 +424,7 @@ class RegisterRequest final :
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr sdk_line_;
     ::yoke::plugin::v1::Surface* declared_;
     uint32_t protocol_;
+    bool families_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -1617,6 +1628,26 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedField<int>*
 RegisterRequest::mutable_transports() {
   // @@protoc_insertion_point(field_mutable_list:yoke.plugin.v1.RegisterRequest.transports)
   return _internal_mutable_transports();
+}
+
+// bool families = 10;
+inline void RegisterRequest::clear_families() {
+  _impl_.families_ = false;
+}
+inline bool RegisterRequest::_internal_families() const {
+  return _impl_.families_;
+}
+inline bool RegisterRequest::families() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.RegisterRequest.families)
+  return _internal_families();
+}
+inline void RegisterRequest::_internal_set_families(bool value) {
+  
+  _impl_.families_ = value;
+}
+inline void RegisterRequest::set_families(bool value) {
+  _internal_set_families(value);
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.RegisterRequest.families)
 }
 
 // -------------------------------------------------------------------

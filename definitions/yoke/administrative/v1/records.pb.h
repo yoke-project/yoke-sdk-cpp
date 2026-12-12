@@ -76,6 +76,9 @@ extern InstanceRecordDefaultTypeInternal _InstanceRecord_default_instance_;
 class InstanceRecord_ParametersEntry_DoNotUse;
 struct InstanceRecord_ParametersEntry_DoNotUseDefaultTypeInternal;
 extern InstanceRecord_ParametersEntry_DoNotUseDefaultTypeInternal _InstanceRecord_ParametersEntry_DoNotUse_default_instance_;
+class OfferedStream;
+struct OfferedStreamDefaultTypeInternal;
+extern OfferedStreamDefaultTypeInternal _OfferedStream_default_instance_;
 class PluginRecord;
 struct PluginRecordDefaultTypeInternal;
 extern PluginRecordDefaultTypeInternal _PluginRecord_default_instance_;
@@ -118,6 +121,7 @@ template<> ::yoke::administrative::v1::ConnectionRecord* Arena::CreateMaybeMessa
 template<> ::yoke::administrative::v1::DocumentRecord* Arena::CreateMaybeMessage<::yoke::administrative::v1::DocumentRecord>(Arena*);
 template<> ::yoke::administrative::v1::InstanceRecord* Arena::CreateMaybeMessage<::yoke::administrative::v1::InstanceRecord>(Arena*);
 template<> ::yoke::administrative::v1::InstanceRecord_ParametersEntry_DoNotUse* Arena::CreateMaybeMessage<::yoke::administrative::v1::InstanceRecord_ParametersEntry_DoNotUse>(Arena*);
+template<> ::yoke::administrative::v1::OfferedStream* Arena::CreateMaybeMessage<::yoke::administrative::v1::OfferedStream>(Arena*);
 template<> ::yoke::administrative::v1::PluginRecord* Arena::CreateMaybeMessage<::yoke::administrative::v1::PluginRecord>(Arena*);
 template<> ::yoke::administrative::v1::PluginRecord_Authorized* Arena::CreateMaybeMessage<::yoke::administrative::v1::PluginRecord_Authorized>(Arena*);
 template<> ::yoke::administrative::v1::PluginRecord_Declared* Arena::CreateMaybeMessage<::yoke::administrative::v1::PluginRecord_Declared>(Arena*);
@@ -1097,6 +1101,7 @@ class UnitRecord_Observed final :
 
   enum : int {
     kStreamsFieldNumber = 5,
+    kOfferedFieldNumber = 6,
     kStateFieldNumber = 1,
     kSinceFieldNumber = 3,
     kConditionFieldNumber = 4,
@@ -1125,6 +1130,24 @@ class UnitRecord_Observed final :
   const std::string& _internal_streams(int index) const;
   std::string* _internal_add_streams();
   public:
+
+  // repeated .yoke.administrative.v1.OfferedStream offered = 6;
+  int offered_size() const;
+  private:
+  int _internal_offered_size() const;
+  public:
+  void clear_offered();
+  ::yoke::administrative::v1::OfferedStream* mutable_offered(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::yoke::administrative::v1::OfferedStream >*
+      mutable_offered();
+  private:
+  const ::yoke::administrative::v1::OfferedStream& _internal_offered(int index) const;
+  ::yoke::administrative::v1::OfferedStream* _internal_add_offered();
+  public:
+  const ::yoke::administrative::v1::OfferedStream& offered(int index) const;
+  ::yoke::administrative::v1::OfferedStream* add_offered();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::yoke::administrative::v1::OfferedStream >&
+      offered() const;
 
   // string state = 1;
   void clear_state();
@@ -1194,6 +1217,7 @@ class UnitRecord_Observed final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> streams_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::yoke::administrative::v1::OfferedStream > offered_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr state_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* since_;
     ::yoke::administrative::v1::Condition* condition_;
@@ -1405,6 +1429,191 @@ class UnitRecord final :
 };
 // -------------------------------------------------------------------
 
+class OfferedStream final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:yoke.administrative.v1.OfferedStream) */ {
+ public:
+  inline OfferedStream() : OfferedStream(nullptr) {}
+  ~OfferedStream() override;
+  explicit PROTOBUF_CONSTEXPR OfferedStream(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  OfferedStream(const OfferedStream& from);
+  OfferedStream(OfferedStream&& from) noexcept
+    : OfferedStream() {
+    *this = ::std::move(from);
+  }
+
+  inline OfferedStream& operator=(const OfferedStream& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline OfferedStream& operator=(OfferedStream&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const OfferedStream& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const OfferedStream* internal_default_instance() {
+    return reinterpret_cast<const OfferedStream*>(
+               &_OfferedStream_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    6;
+
+  friend void swap(OfferedStream& a, OfferedStream& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(OfferedStream* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(OfferedStream* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  OfferedStream* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<OfferedStream>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const OfferedStream& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const OfferedStream& from) {
+    OfferedStream::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(OfferedStream* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "yoke.administrative.v1.OfferedStream";
+  }
+  protected:
+  explicit OfferedStream(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kStreamFieldNumber = 1,
+    kFamilyFieldNumber = 2,
+    kLabelFieldNumber = 3,
+  };
+  // string stream = 1;
+  void clear_stream();
+  const std::string& stream() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_stream(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_stream();
+  PROTOBUF_NODISCARD std::string* release_stream();
+  void set_allocated_stream(std::string* stream);
+  private:
+  const std::string& _internal_stream() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_stream(const std::string& value);
+  std::string* _internal_mutable_stream();
+  public:
+
+  // string family = 2;
+  void clear_family();
+  const std::string& family() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_family(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_family();
+  PROTOBUF_NODISCARD std::string* release_family();
+  void set_allocated_family(std::string* family);
+  private:
+  const std::string& _internal_family() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_family(const std::string& value);
+  std::string* _internal_mutable_family();
+  public:
+
+  // string label = 3;
+  void clear_label();
+  const std::string& label() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_label(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_label();
+  PROTOBUF_NODISCARD std::string* release_label();
+  void set_allocated_label(std::string* label);
+  private:
+  const std::string& _internal_label() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_label(const std::string& value);
+  std::string* _internal_mutable_label();
+  public:
+
+  // @@protoc_insertion_point(class_scope:yoke.administrative.v1.OfferedStream)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr stream_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr family_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr label_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_yoke_2fadministrative_2fv1_2frecords_2eproto;
+};
+// -------------------------------------------------------------------
+
 class Condition final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:yoke.administrative.v1.Condition) */ {
  public:
@@ -1453,7 +1662,7 @@ class Condition final :
                &_Condition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(Condition& a, Condition& b) {
     a.Swap(&b);
@@ -1637,7 +1846,7 @@ class PluginRecord_Declared final :
                &_PluginRecord_Declared_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(PluginRecord_Declared& a, PluginRecord_Declared& b) {
     a.Swap(&b);
@@ -1865,7 +2074,7 @@ class PluginRecord_Authorized final :
                &_PluginRecord_Authorized_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(PluginRecord_Authorized& a, PluginRecord_Authorized& b) {
     a.Swap(&b);
@@ -2055,7 +2264,7 @@ class PluginRecord_Observed final :
                &_PluginRecord_Observed_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(PluginRecord_Observed& a, PluginRecord_Observed& b) {
     a.Swap(&b);
@@ -2240,7 +2449,7 @@ class PluginRecord final :
                &_PluginRecord_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(PluginRecord& a, PluginRecord& b) {
     a.Swap(&b);
@@ -2441,7 +2650,7 @@ class ChannelRecord_Declared final :
                &_ChannelRecord_Declared_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(ChannelRecord_Declared& a, ChannelRecord_Declared& b) {
     a.Swap(&b);
@@ -2626,7 +2835,7 @@ class ChannelRecord_Observed final :
                &_ChannelRecord_Observed_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(ChannelRecord_Observed& a, ChannelRecord_Observed& b) {
     a.Swap(&b);
@@ -2833,7 +3042,7 @@ class ChannelRecord final :
                &_ChannelRecord_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(ChannelRecord& a, ChannelRecord& b) {
     a.Swap(&b);
@@ -3013,7 +3222,7 @@ class DocumentRecord final :
                &_DocumentRecord_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(DocumentRecord& a, DocumentRecord& b) {
     a.Swap(&b);
@@ -3198,7 +3407,7 @@ class ConnectionRecord final :
                &_ConnectionRecord_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(ConnectionRecord& a, ConnectionRecord& b) {
     a.Swap(&b);
@@ -3427,7 +3636,7 @@ class Snapshot final :
                &_Snapshot_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(Snapshot& a, Snapshot& b) {
     a.Swap(&b);
@@ -3595,7 +3804,7 @@ class Records final :
                &_Records_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(Records& a, Records& b) {
     a.Swap(&b);
@@ -5229,6 +5438,46 @@ UnitRecord_Observed::mutable_streams() {
   return &_impl_.streams_;
 }
 
+// repeated .yoke.administrative.v1.OfferedStream offered = 6;
+inline int UnitRecord_Observed::_internal_offered_size() const {
+  return _impl_.offered_.size();
+}
+inline int UnitRecord_Observed::offered_size() const {
+  return _internal_offered_size();
+}
+inline void UnitRecord_Observed::clear_offered() {
+  _impl_.offered_.Clear();
+}
+inline ::yoke::administrative::v1::OfferedStream* UnitRecord_Observed::mutable_offered(int index) {
+  // @@protoc_insertion_point(field_mutable:yoke.administrative.v1.UnitRecord.Observed.offered)
+  return _impl_.offered_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::yoke::administrative::v1::OfferedStream >*
+UnitRecord_Observed::mutable_offered() {
+  // @@protoc_insertion_point(field_mutable_list:yoke.administrative.v1.UnitRecord.Observed.offered)
+  return &_impl_.offered_;
+}
+inline const ::yoke::administrative::v1::OfferedStream& UnitRecord_Observed::_internal_offered(int index) const {
+  return _impl_.offered_.Get(index);
+}
+inline const ::yoke::administrative::v1::OfferedStream& UnitRecord_Observed::offered(int index) const {
+  // @@protoc_insertion_point(field_get:yoke.administrative.v1.UnitRecord.Observed.offered)
+  return _internal_offered(index);
+}
+inline ::yoke::administrative::v1::OfferedStream* UnitRecord_Observed::_internal_add_offered() {
+  return _impl_.offered_.Add();
+}
+inline ::yoke::administrative::v1::OfferedStream* UnitRecord_Observed::add_offered() {
+  ::yoke::administrative::v1::OfferedStream* _add = _internal_add_offered();
+  // @@protoc_insertion_point(field_add:yoke.administrative.v1.UnitRecord.Observed.offered)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::yoke::administrative::v1::OfferedStream >&
+UnitRecord_Observed::offered() const {
+  // @@protoc_insertion_point(field_list:yoke.administrative.v1.UnitRecord.Observed.offered)
+  return _impl_.offered_;
+}
+
 // -------------------------------------------------------------------
 
 // UnitRecord
@@ -5501,6 +5750,160 @@ inline void UnitRecord::set_allocated_plugin(::yoke::administrative::v1::PluginR
   }
   _impl_.plugin_ = plugin;
   // @@protoc_insertion_point(field_set_allocated:yoke.administrative.v1.UnitRecord.plugin)
+}
+
+// -------------------------------------------------------------------
+
+// OfferedStream
+
+// string stream = 1;
+inline void OfferedStream::clear_stream() {
+  _impl_.stream_.ClearToEmpty();
+}
+inline const std::string& OfferedStream::stream() const {
+  // @@protoc_insertion_point(field_get:yoke.administrative.v1.OfferedStream.stream)
+  return _internal_stream();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void OfferedStream::set_stream(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.stream_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.administrative.v1.OfferedStream.stream)
+}
+inline std::string* OfferedStream::mutable_stream() {
+  std::string* _s = _internal_mutable_stream();
+  // @@protoc_insertion_point(field_mutable:yoke.administrative.v1.OfferedStream.stream)
+  return _s;
+}
+inline const std::string& OfferedStream::_internal_stream() const {
+  return _impl_.stream_.Get();
+}
+inline void OfferedStream::_internal_set_stream(const std::string& value) {
+  
+  _impl_.stream_.Set(value, GetArenaForAllocation());
+}
+inline std::string* OfferedStream::_internal_mutable_stream() {
+  
+  return _impl_.stream_.Mutable(GetArenaForAllocation());
+}
+inline std::string* OfferedStream::release_stream() {
+  // @@protoc_insertion_point(field_release:yoke.administrative.v1.OfferedStream.stream)
+  return _impl_.stream_.Release();
+}
+inline void OfferedStream::set_allocated_stream(std::string* stream) {
+  if (stream != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.stream_.SetAllocated(stream, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.stream_.IsDefault()) {
+    _impl_.stream_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.administrative.v1.OfferedStream.stream)
+}
+
+// string family = 2;
+inline void OfferedStream::clear_family() {
+  _impl_.family_.ClearToEmpty();
+}
+inline const std::string& OfferedStream::family() const {
+  // @@protoc_insertion_point(field_get:yoke.administrative.v1.OfferedStream.family)
+  return _internal_family();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void OfferedStream::set_family(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.family_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.administrative.v1.OfferedStream.family)
+}
+inline std::string* OfferedStream::mutable_family() {
+  std::string* _s = _internal_mutable_family();
+  // @@protoc_insertion_point(field_mutable:yoke.administrative.v1.OfferedStream.family)
+  return _s;
+}
+inline const std::string& OfferedStream::_internal_family() const {
+  return _impl_.family_.Get();
+}
+inline void OfferedStream::_internal_set_family(const std::string& value) {
+  
+  _impl_.family_.Set(value, GetArenaForAllocation());
+}
+inline std::string* OfferedStream::_internal_mutable_family() {
+  
+  return _impl_.family_.Mutable(GetArenaForAllocation());
+}
+inline std::string* OfferedStream::release_family() {
+  // @@protoc_insertion_point(field_release:yoke.administrative.v1.OfferedStream.family)
+  return _impl_.family_.Release();
+}
+inline void OfferedStream::set_allocated_family(std::string* family) {
+  if (family != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.family_.SetAllocated(family, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.family_.IsDefault()) {
+    _impl_.family_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.administrative.v1.OfferedStream.family)
+}
+
+// string label = 3;
+inline void OfferedStream::clear_label() {
+  _impl_.label_.ClearToEmpty();
+}
+inline const std::string& OfferedStream::label() const {
+  // @@protoc_insertion_point(field_get:yoke.administrative.v1.OfferedStream.label)
+  return _internal_label();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void OfferedStream::set_label(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.label_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.administrative.v1.OfferedStream.label)
+}
+inline std::string* OfferedStream::mutable_label() {
+  std::string* _s = _internal_mutable_label();
+  // @@protoc_insertion_point(field_mutable:yoke.administrative.v1.OfferedStream.label)
+  return _s;
+}
+inline const std::string& OfferedStream::_internal_label() const {
+  return _impl_.label_.Get();
+}
+inline void OfferedStream::_internal_set_label(const std::string& value) {
+  
+  _impl_.label_.Set(value, GetArenaForAllocation());
+}
+inline std::string* OfferedStream::_internal_mutable_label() {
+  
+  return _impl_.label_.Mutable(GetArenaForAllocation());
+}
+inline std::string* OfferedStream::release_label() {
+  // @@protoc_insertion_point(field_release:yoke.administrative.v1.OfferedStream.label)
+  return _impl_.label_.Release();
+}
+inline void OfferedStream::set_allocated_label(std::string* label) {
+  if (label != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.label_.SetAllocated(label, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.label_.IsDefault()) {
+    _impl_.label_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.administrative.v1.OfferedStream.label)
 }
 
 // -------------------------------------------------------------------
@@ -7586,6 +7989,8 @@ Records::records() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

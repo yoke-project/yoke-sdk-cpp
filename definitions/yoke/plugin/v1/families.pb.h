@@ -103,6 +103,12 @@ extern SessionMessage_OpenDefaultTypeInternal _SessionMessage_Open_default_insta
 class SessionMessage_Revoked;
 struct SessionMessage_RevokedDefaultTypeInternal;
 extern SessionMessage_RevokedDefaultTypeInternal _SessionMessage_Revoked_default_instance_;
+class SessionMessage_StreamOffer;
+struct SessionMessage_StreamOfferDefaultTypeInternal;
+extern SessionMessage_StreamOfferDefaultTypeInternal _SessionMessage_StreamOffer_default_instance_;
+class SessionMessage_StreamWithdraw;
+struct SessionMessage_StreamWithdrawDefaultTypeInternal;
+extern SessionMessage_StreamWithdrawDefaultTypeInternal _SessionMessage_StreamWithdraw_default_instance_;
 }  // namespace v1
 }  // namespace plugin
 }  // namespace yoke
@@ -125,6 +131,8 @@ template<> ::yoke::plugin::v1::SessionMessage* Arena::CreateMaybeMessage<::yoke:
 template<> ::yoke::plugin::v1::SessionMessage_Close* Arena::CreateMaybeMessage<::yoke::plugin::v1::SessionMessage_Close>(Arena*);
 template<> ::yoke::plugin::v1::SessionMessage_Open* Arena::CreateMaybeMessage<::yoke::plugin::v1::SessionMessage_Open>(Arena*);
 template<> ::yoke::plugin::v1::SessionMessage_Revoked* Arena::CreateMaybeMessage<::yoke::plugin::v1::SessionMessage_Revoked>(Arena*);
+template<> ::yoke::plugin::v1::SessionMessage_StreamOffer* Arena::CreateMaybeMessage<::yoke::plugin::v1::SessionMessage_StreamOffer>(Arena*);
+template<> ::yoke::plugin::v1::SessionMessage_StreamWithdraw* Arena::CreateMaybeMessage<::yoke::plugin::v1::SessionMessage_StreamWithdraw>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace yoke {
 namespace plugin {
@@ -652,6 +660,371 @@ class SessionMessage_Revoked final :
 };
 // -------------------------------------------------------------------
 
+class SessionMessage_StreamOffer final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:yoke.plugin.v1.SessionMessage.StreamOffer) */ {
+ public:
+  inline SessionMessage_StreamOffer() : SessionMessage_StreamOffer(nullptr) {}
+  ~SessionMessage_StreamOffer() override;
+  explicit PROTOBUF_CONSTEXPR SessionMessage_StreamOffer(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SessionMessage_StreamOffer(const SessionMessage_StreamOffer& from);
+  SessionMessage_StreamOffer(SessionMessage_StreamOffer&& from) noexcept
+    : SessionMessage_StreamOffer() {
+    *this = ::std::move(from);
+  }
+
+  inline SessionMessage_StreamOffer& operator=(const SessionMessage_StreamOffer& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SessionMessage_StreamOffer& operator=(SessionMessage_StreamOffer&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SessionMessage_StreamOffer& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SessionMessage_StreamOffer* internal_default_instance() {
+    return reinterpret_cast<const SessionMessage_StreamOffer*>(
+               &_SessionMessage_StreamOffer_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(SessionMessage_StreamOffer& a, SessionMessage_StreamOffer& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SessionMessage_StreamOffer* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SessionMessage_StreamOffer* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SessionMessage_StreamOffer* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SessionMessage_StreamOffer>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SessionMessage_StreamOffer& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SessionMessage_StreamOffer& from) {
+    SessionMessage_StreamOffer::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SessionMessage_StreamOffer* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "yoke.plugin.v1.SessionMessage.StreamOffer";
+  }
+  protected:
+  explicit SessionMessage_StreamOffer(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kFamilyFieldNumber = 1,
+    kKeyFieldNumber = 2,
+    kLabelFieldNumber = 4,
+    kMaxFrameFieldNumber = 3,
+  };
+  // string family = 1;
+  void clear_family();
+  const std::string& family() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_family(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_family();
+  PROTOBUF_NODISCARD std::string* release_family();
+  void set_allocated_family(std::string* family);
+  private:
+  const std::string& _internal_family() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_family(const std::string& value);
+  std::string* _internal_mutable_family();
+  public:
+
+  // string key = 2;
+  void clear_key();
+  const std::string& key() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_key(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_key();
+  PROTOBUF_NODISCARD std::string* release_key();
+  void set_allocated_key(std::string* key);
+  private:
+  const std::string& _internal_key() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_key(const std::string& value);
+  std::string* _internal_mutable_key();
+  public:
+
+  // string label = 4;
+  void clear_label();
+  const std::string& label() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_label(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_label();
+  PROTOBUF_NODISCARD std::string* release_label();
+  void set_allocated_label(std::string* label);
+  private:
+  const std::string& _internal_label() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_label(const std::string& value);
+  std::string* _internal_mutable_label();
+  public:
+
+  // uint64 max_frame = 3;
+  void clear_max_frame();
+  uint64_t max_frame() const;
+  void set_max_frame(uint64_t value);
+  private:
+  uint64_t _internal_max_frame() const;
+  void _internal_set_max_frame(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:yoke.plugin.v1.SessionMessage.StreamOffer)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr family_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr key_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr label_;
+    uint64_t max_frame_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_yoke_2fplugin_2fv1_2ffamilies_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SessionMessage_StreamWithdraw final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:yoke.plugin.v1.SessionMessage.StreamWithdraw) */ {
+ public:
+  inline SessionMessage_StreamWithdraw() : SessionMessage_StreamWithdraw(nullptr) {}
+  ~SessionMessage_StreamWithdraw() override;
+  explicit PROTOBUF_CONSTEXPR SessionMessage_StreamWithdraw(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SessionMessage_StreamWithdraw(const SessionMessage_StreamWithdraw& from);
+  SessionMessage_StreamWithdraw(SessionMessage_StreamWithdraw&& from) noexcept
+    : SessionMessage_StreamWithdraw() {
+    *this = ::std::move(from);
+  }
+
+  inline SessionMessage_StreamWithdraw& operator=(const SessionMessage_StreamWithdraw& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SessionMessage_StreamWithdraw& operator=(SessionMessage_StreamWithdraw&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SessionMessage_StreamWithdraw& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SessionMessage_StreamWithdraw* internal_default_instance() {
+    return reinterpret_cast<const SessionMessage_StreamWithdraw*>(
+               &_SessionMessage_StreamWithdraw_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(SessionMessage_StreamWithdraw& a, SessionMessage_StreamWithdraw& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SessionMessage_StreamWithdraw* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SessionMessage_StreamWithdraw* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SessionMessage_StreamWithdraw* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SessionMessage_StreamWithdraw>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SessionMessage_StreamWithdraw& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SessionMessage_StreamWithdraw& from) {
+    SessionMessage_StreamWithdraw::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SessionMessage_StreamWithdraw* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "yoke.plugin.v1.SessionMessage.StreamWithdraw";
+  }
+  protected:
+  explicit SessionMessage_StreamWithdraw(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kFamilyFieldNumber = 1,
+    kKeyFieldNumber = 2,
+  };
+  // string family = 1;
+  void clear_family();
+  const std::string& family() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_family(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_family();
+  PROTOBUF_NODISCARD std::string* release_family();
+  void set_allocated_family(std::string* family);
+  private:
+  const std::string& _internal_family() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_family(const std::string& value);
+  std::string* _internal_mutable_family();
+  public:
+
+  // string key = 2;
+  void clear_key();
+  const std::string& key() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_key(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_key();
+  PROTOBUF_NODISCARD std::string* release_key();
+  void set_allocated_key(std::string* key);
+  private:
+  const std::string& _internal_key() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_key(const std::string& value);
+  std::string* _internal_mutable_key();
+  public:
+
+  // @@protoc_insertion_point(class_scope:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr family_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr key_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_yoke_2fplugin_2fv1_2ffamilies_2eproto;
+};
+// -------------------------------------------------------------------
+
 class SessionMessage final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:yoke.plugin.v1.SessionMessage) */ {
  public:
@@ -699,6 +1072,8 @@ class SessionMessage final :
     kOpen = 1,
     kClose = 2,
     kRevoked = 3,
+    kStreamOffer = 4,
+    kStreamWithdraw = 5,
     KIND_NOT_SET = 0,
   };
 
@@ -707,7 +1082,7 @@ class SessionMessage final :
                &_SessionMessage_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    5;
 
   friend void swap(SessionMessage& a, SessionMessage& b) {
     a.Swap(&b);
@@ -780,6 +1155,8 @@ class SessionMessage final :
   typedef SessionMessage_Open Open;
   typedef SessionMessage_Close Close;
   typedef SessionMessage_Revoked Revoked;
+  typedef SessionMessage_StreamOffer StreamOffer;
+  typedef SessionMessage_StreamWithdraw StreamWithdraw;
 
   // accessors -------------------------------------------------------
 
@@ -787,6 +1164,8 @@ class SessionMessage final :
     kOpenFieldNumber = 1,
     kCloseFieldNumber = 2,
     kRevokedFieldNumber = 3,
+    kStreamOfferFieldNumber = 4,
+    kStreamWithdrawFieldNumber = 5,
   };
   // .yoke.plugin.v1.SessionMessage.Open open = 1;
   bool has_open() const;
@@ -842,6 +1221,42 @@ class SessionMessage final :
       ::yoke::plugin::v1::SessionMessage_Revoked* revoked);
   ::yoke::plugin::v1::SessionMessage_Revoked* unsafe_arena_release_revoked();
 
+  // .yoke.plugin.v1.SessionMessage.StreamOffer stream_offer = 4;
+  bool has_stream_offer() const;
+  private:
+  bool _internal_has_stream_offer() const;
+  public:
+  void clear_stream_offer();
+  const ::yoke::plugin::v1::SessionMessage_StreamOffer& stream_offer() const;
+  PROTOBUF_NODISCARD ::yoke::plugin::v1::SessionMessage_StreamOffer* release_stream_offer();
+  ::yoke::plugin::v1::SessionMessage_StreamOffer* mutable_stream_offer();
+  void set_allocated_stream_offer(::yoke::plugin::v1::SessionMessage_StreamOffer* stream_offer);
+  private:
+  const ::yoke::plugin::v1::SessionMessage_StreamOffer& _internal_stream_offer() const;
+  ::yoke::plugin::v1::SessionMessage_StreamOffer* _internal_mutable_stream_offer();
+  public:
+  void unsafe_arena_set_allocated_stream_offer(
+      ::yoke::plugin::v1::SessionMessage_StreamOffer* stream_offer);
+  ::yoke::plugin::v1::SessionMessage_StreamOffer* unsafe_arena_release_stream_offer();
+
+  // .yoke.plugin.v1.SessionMessage.StreamWithdraw stream_withdraw = 5;
+  bool has_stream_withdraw() const;
+  private:
+  bool _internal_has_stream_withdraw() const;
+  public:
+  void clear_stream_withdraw();
+  const ::yoke::plugin::v1::SessionMessage_StreamWithdraw& stream_withdraw() const;
+  PROTOBUF_NODISCARD ::yoke::plugin::v1::SessionMessage_StreamWithdraw* release_stream_withdraw();
+  ::yoke::plugin::v1::SessionMessage_StreamWithdraw* mutable_stream_withdraw();
+  void set_allocated_stream_withdraw(::yoke::plugin::v1::SessionMessage_StreamWithdraw* stream_withdraw);
+  private:
+  const ::yoke::plugin::v1::SessionMessage_StreamWithdraw& _internal_stream_withdraw() const;
+  ::yoke::plugin::v1::SessionMessage_StreamWithdraw* _internal_mutable_stream_withdraw();
+  public:
+  void unsafe_arena_set_allocated_stream_withdraw(
+      ::yoke::plugin::v1::SessionMessage_StreamWithdraw* stream_withdraw);
+  ::yoke::plugin::v1::SessionMessage_StreamWithdraw* unsafe_arena_release_stream_withdraw();
+
   void clear_kind();
   KindCase kind_case() const;
   // @@protoc_insertion_point(class_scope:yoke.plugin.v1.SessionMessage)
@@ -850,6 +1265,8 @@ class SessionMessage final :
   void set_has_open();
   void set_has_close();
   void set_has_revoked();
+  void set_has_stream_offer();
+  void set_has_stream_withdraw();
 
   inline bool has_kind() const;
   inline void clear_has_kind();
@@ -864,6 +1281,8 @@ class SessionMessage final :
       ::yoke::plugin::v1::SessionMessage_Open* open_;
       ::yoke::plugin::v1::SessionMessage_Close* close_;
       ::yoke::plugin::v1::SessionMessage_Revoked* revoked_;
+      ::yoke::plugin::v1::SessionMessage_StreamOffer* stream_offer_;
+      ::yoke::plugin::v1::SessionMessage_StreamWithdraw* stream_withdraw_;
     } kind_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -922,7 +1341,7 @@ class Control_Command final :
                &_Control_Command_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    6;
 
   friend void swap(Control_Command& a, Control_Command& b) {
     a.Swap(&b);
@@ -1091,7 +1510,7 @@ class Control_Activate final :
                &_Control_Activate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    7;
 
   friend void swap(Control_Activate& a, Control_Activate& b) {
     a.Swap(&b);
@@ -1309,7 +1728,7 @@ class Control_Stop final :
                &_Control_Stop_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    8;
 
   friend void swap(Control_Stop& a, Control_Stop& b) {
     a.Swap(&b);
@@ -1469,7 +1888,7 @@ class Control final :
                &_Control_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    9;
 
   friend void swap(Control& a, Control& b) {
     a.Swap(&b);
@@ -1684,7 +2103,7 @@ class Ack final :
                &_Ack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    10;
 
   friend void swap(Ack& a, Ack& b) {
     a.Swap(&b);
@@ -1882,7 +2301,7 @@ class Query_Question final :
                &_Query_Question_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    11;
 
   friend void swap(Query_Question& a, Query_Question& b) {
     a.Swap(&b);
@@ -2094,7 +2513,7 @@ class Query_Answer final :
                &_Query_Answer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    12;
 
   friend void swap(Query_Answer& a, Query_Answer& b) {
     a.Swap(&b);
@@ -2253,7 +2672,7 @@ class Query final :
                &_Query_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    13;
 
   friend void swap(Query& a, Query& b) {
     a.Swap(&b);
@@ -2446,7 +2865,7 @@ class Data final :
                &_Data_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    14;
 
   friend void swap(Data& a, Data& b) {
     a.Swap(&b);
@@ -2610,7 +3029,7 @@ class Health final :
                &_Health_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    15;
 
   friend void swap(Health& a, Health& b) {
     a.Swap(&b);
@@ -2774,7 +3193,7 @@ class Event final :
                &_Event_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    16;
 
   friend void swap(Event& a, Event& b) {
     a.Swap(&b);
@@ -2970,7 +3389,7 @@ class Error_Divergence final :
                &_Error_Divergence_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    17;
 
   friend void swap(Error_Divergence& a, Error_Divergence& b) {
     a.Swap(&b);
@@ -3133,7 +3552,7 @@ class Error_Withheld final :
                &_Error_Withheld_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    18;
 
   friend void swap(Error_Withheld& a, Error_Withheld& b) {
     a.Swap(&b);
@@ -3292,7 +3711,7 @@ class Error final :
                &_Error_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    19;
 
   friend void swap(Error& a, Error& b) {
     a.Swap(&b);
@@ -3558,6 +3977,284 @@ inline void SessionMessage_Revoked::set_allocated_line(std::string* line) {
 
 // -------------------------------------------------------------------
 
+// SessionMessage_StreamOffer
+
+// string family = 1;
+inline void SessionMessage_StreamOffer::clear_family() {
+  _impl_.family_.ClearToEmpty();
+}
+inline const std::string& SessionMessage_StreamOffer::family() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamOffer.family)
+  return _internal_family();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionMessage_StreamOffer::set_family(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.family_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamOffer.family)
+}
+inline std::string* SessionMessage_StreamOffer::mutable_family() {
+  std::string* _s = _internal_mutable_family();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.StreamOffer.family)
+  return _s;
+}
+inline const std::string& SessionMessage_StreamOffer::_internal_family() const {
+  return _impl_.family_.Get();
+}
+inline void SessionMessage_StreamOffer::_internal_set_family(const std::string& value) {
+  
+  _impl_.family_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::_internal_mutable_family() {
+  
+  return _impl_.family_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::release_family() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.StreamOffer.family)
+  return _impl_.family_.Release();
+}
+inline void SessionMessage_StreamOffer::set_allocated_family(std::string* family) {
+  if (family != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.family_.SetAllocated(family, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.family_.IsDefault()) {
+    _impl_.family_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.StreamOffer.family)
+}
+
+// string key = 2;
+inline void SessionMessage_StreamOffer::clear_key() {
+  _impl_.key_.ClearToEmpty();
+}
+inline const std::string& SessionMessage_StreamOffer::key() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamOffer.key)
+  return _internal_key();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionMessage_StreamOffer::set_key(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.key_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamOffer.key)
+}
+inline std::string* SessionMessage_StreamOffer::mutable_key() {
+  std::string* _s = _internal_mutable_key();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.StreamOffer.key)
+  return _s;
+}
+inline const std::string& SessionMessage_StreamOffer::_internal_key() const {
+  return _impl_.key_.Get();
+}
+inline void SessionMessage_StreamOffer::_internal_set_key(const std::string& value) {
+  
+  _impl_.key_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::_internal_mutable_key() {
+  
+  return _impl_.key_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::release_key() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.StreamOffer.key)
+  return _impl_.key_.Release();
+}
+inline void SessionMessage_StreamOffer::set_allocated_key(std::string* key) {
+  if (key != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.key_.SetAllocated(key, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.key_.IsDefault()) {
+    _impl_.key_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.StreamOffer.key)
+}
+
+// uint64 max_frame = 3;
+inline void SessionMessage_StreamOffer::clear_max_frame() {
+  _impl_.max_frame_ = uint64_t{0u};
+}
+inline uint64_t SessionMessage_StreamOffer::_internal_max_frame() const {
+  return _impl_.max_frame_;
+}
+inline uint64_t SessionMessage_StreamOffer::max_frame() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamOffer.max_frame)
+  return _internal_max_frame();
+}
+inline void SessionMessage_StreamOffer::_internal_set_max_frame(uint64_t value) {
+  
+  _impl_.max_frame_ = value;
+}
+inline void SessionMessage_StreamOffer::set_max_frame(uint64_t value) {
+  _internal_set_max_frame(value);
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamOffer.max_frame)
+}
+
+// string label = 4;
+inline void SessionMessage_StreamOffer::clear_label() {
+  _impl_.label_.ClearToEmpty();
+}
+inline const std::string& SessionMessage_StreamOffer::label() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamOffer.label)
+  return _internal_label();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionMessage_StreamOffer::set_label(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.label_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamOffer.label)
+}
+inline std::string* SessionMessage_StreamOffer::mutable_label() {
+  std::string* _s = _internal_mutable_label();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.StreamOffer.label)
+  return _s;
+}
+inline const std::string& SessionMessage_StreamOffer::_internal_label() const {
+  return _impl_.label_.Get();
+}
+inline void SessionMessage_StreamOffer::_internal_set_label(const std::string& value) {
+  
+  _impl_.label_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::_internal_mutable_label() {
+  
+  return _impl_.label_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamOffer::release_label() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.StreamOffer.label)
+  return _impl_.label_.Release();
+}
+inline void SessionMessage_StreamOffer::set_allocated_label(std::string* label) {
+  if (label != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.label_.SetAllocated(label, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.label_.IsDefault()) {
+    _impl_.label_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.StreamOffer.label)
+}
+
+// -------------------------------------------------------------------
+
+// SessionMessage_StreamWithdraw
+
+// string family = 1;
+inline void SessionMessage_StreamWithdraw::clear_family() {
+  _impl_.family_.ClearToEmpty();
+}
+inline const std::string& SessionMessage_StreamWithdraw::family() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamWithdraw.family)
+  return _internal_family();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionMessage_StreamWithdraw::set_family(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.family_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamWithdraw.family)
+}
+inline std::string* SessionMessage_StreamWithdraw::mutable_family() {
+  std::string* _s = _internal_mutable_family();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.StreamWithdraw.family)
+  return _s;
+}
+inline const std::string& SessionMessage_StreamWithdraw::_internal_family() const {
+  return _impl_.family_.Get();
+}
+inline void SessionMessage_StreamWithdraw::_internal_set_family(const std::string& value) {
+  
+  _impl_.family_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamWithdraw::_internal_mutable_family() {
+  
+  return _impl_.family_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamWithdraw::release_family() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.StreamWithdraw.family)
+  return _impl_.family_.Release();
+}
+inline void SessionMessage_StreamWithdraw::set_allocated_family(std::string* family) {
+  if (family != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.family_.SetAllocated(family, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.family_.IsDefault()) {
+    _impl_.family_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.StreamWithdraw.family)
+}
+
+// string key = 2;
+inline void SessionMessage_StreamWithdraw::clear_key() {
+  _impl_.key_.ClearToEmpty();
+}
+inline const std::string& SessionMessage_StreamWithdraw::key() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.StreamWithdraw.key)
+  return _internal_key();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SessionMessage_StreamWithdraw::set_key(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.key_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:yoke.plugin.v1.SessionMessage.StreamWithdraw.key)
+}
+inline std::string* SessionMessage_StreamWithdraw::mutable_key() {
+  std::string* _s = _internal_mutable_key();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.StreamWithdraw.key)
+  return _s;
+}
+inline const std::string& SessionMessage_StreamWithdraw::_internal_key() const {
+  return _impl_.key_.Get();
+}
+inline void SessionMessage_StreamWithdraw::_internal_set_key(const std::string& value) {
+  
+  _impl_.key_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamWithdraw::_internal_mutable_key() {
+  
+  return _impl_.key_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SessionMessage_StreamWithdraw::release_key() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.StreamWithdraw.key)
+  return _impl_.key_.Release();
+}
+inline void SessionMessage_StreamWithdraw::set_allocated_key(std::string* key) {
+  if (key != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.key_.SetAllocated(key, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.key_.IsDefault()) {
+    _impl_.key_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.StreamWithdraw.key)
+}
+
+// -------------------------------------------------------------------
+
 // SessionMessage
 
 // .yoke.plugin.v1.SessionMessage.Open open = 1;
@@ -3779,6 +4476,154 @@ inline ::yoke::plugin::v1::SessionMessage_Revoked* SessionMessage::_internal_mut
 inline ::yoke::plugin::v1::SessionMessage_Revoked* SessionMessage::mutable_revoked() {
   ::yoke::plugin::v1::SessionMessage_Revoked* _msg = _internal_mutable_revoked();
   // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.revoked)
+  return _msg;
+}
+
+// .yoke.plugin.v1.SessionMessage.StreamOffer stream_offer = 4;
+inline bool SessionMessage::_internal_has_stream_offer() const {
+  return kind_case() == kStreamOffer;
+}
+inline bool SessionMessage::has_stream_offer() const {
+  return _internal_has_stream_offer();
+}
+inline void SessionMessage::set_has_stream_offer() {
+  _impl_._oneof_case_[0] = kStreamOffer;
+}
+inline void SessionMessage::clear_stream_offer() {
+  if (_internal_has_stream_offer()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.kind_.stream_offer_;
+    }
+    clear_has_kind();
+  }
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamOffer* SessionMessage::release_stream_offer() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.stream_offer)
+  if (_internal_has_stream_offer()) {
+    clear_has_kind();
+    ::yoke::plugin::v1::SessionMessage_StreamOffer* temp = _impl_.kind_.stream_offer_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.kind_.stream_offer_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::yoke::plugin::v1::SessionMessage_StreamOffer& SessionMessage::_internal_stream_offer() const {
+  return _internal_has_stream_offer()
+      ? *_impl_.kind_.stream_offer_
+      : reinterpret_cast< ::yoke::plugin::v1::SessionMessage_StreamOffer&>(::yoke::plugin::v1::_SessionMessage_StreamOffer_default_instance_);
+}
+inline const ::yoke::plugin::v1::SessionMessage_StreamOffer& SessionMessage::stream_offer() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.stream_offer)
+  return _internal_stream_offer();
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamOffer* SessionMessage::unsafe_arena_release_stream_offer() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:yoke.plugin.v1.SessionMessage.stream_offer)
+  if (_internal_has_stream_offer()) {
+    clear_has_kind();
+    ::yoke::plugin::v1::SessionMessage_StreamOffer* temp = _impl_.kind_.stream_offer_;
+    _impl_.kind_.stream_offer_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void SessionMessage::unsafe_arena_set_allocated_stream_offer(::yoke::plugin::v1::SessionMessage_StreamOffer* stream_offer) {
+  clear_kind();
+  if (stream_offer) {
+    set_has_stream_offer();
+    _impl_.kind_.stream_offer_ = stream_offer;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:yoke.plugin.v1.SessionMessage.stream_offer)
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamOffer* SessionMessage::_internal_mutable_stream_offer() {
+  if (!_internal_has_stream_offer()) {
+    clear_kind();
+    set_has_stream_offer();
+    _impl_.kind_.stream_offer_ = CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_StreamOffer >(GetArenaForAllocation());
+  }
+  return _impl_.kind_.stream_offer_;
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamOffer* SessionMessage::mutable_stream_offer() {
+  ::yoke::plugin::v1::SessionMessage_StreamOffer* _msg = _internal_mutable_stream_offer();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.stream_offer)
+  return _msg;
+}
+
+// .yoke.plugin.v1.SessionMessage.StreamWithdraw stream_withdraw = 5;
+inline bool SessionMessage::_internal_has_stream_withdraw() const {
+  return kind_case() == kStreamWithdraw;
+}
+inline bool SessionMessage::has_stream_withdraw() const {
+  return _internal_has_stream_withdraw();
+}
+inline void SessionMessage::set_has_stream_withdraw() {
+  _impl_._oneof_case_[0] = kStreamWithdraw;
+}
+inline void SessionMessage::clear_stream_withdraw() {
+  if (_internal_has_stream_withdraw()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.kind_.stream_withdraw_;
+    }
+    clear_has_kind();
+  }
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamWithdraw* SessionMessage::release_stream_withdraw() {
+  // @@protoc_insertion_point(field_release:yoke.plugin.v1.SessionMessage.stream_withdraw)
+  if (_internal_has_stream_withdraw()) {
+    clear_has_kind();
+    ::yoke::plugin::v1::SessionMessage_StreamWithdraw* temp = _impl_.kind_.stream_withdraw_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.kind_.stream_withdraw_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::yoke::plugin::v1::SessionMessage_StreamWithdraw& SessionMessage::_internal_stream_withdraw() const {
+  return _internal_has_stream_withdraw()
+      ? *_impl_.kind_.stream_withdraw_
+      : reinterpret_cast< ::yoke::plugin::v1::SessionMessage_StreamWithdraw&>(::yoke::plugin::v1::_SessionMessage_StreamWithdraw_default_instance_);
+}
+inline const ::yoke::plugin::v1::SessionMessage_StreamWithdraw& SessionMessage::stream_withdraw() const {
+  // @@protoc_insertion_point(field_get:yoke.plugin.v1.SessionMessage.stream_withdraw)
+  return _internal_stream_withdraw();
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamWithdraw* SessionMessage::unsafe_arena_release_stream_withdraw() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:yoke.plugin.v1.SessionMessage.stream_withdraw)
+  if (_internal_has_stream_withdraw()) {
+    clear_has_kind();
+    ::yoke::plugin::v1::SessionMessage_StreamWithdraw* temp = _impl_.kind_.stream_withdraw_;
+    _impl_.kind_.stream_withdraw_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void SessionMessage::unsafe_arena_set_allocated_stream_withdraw(::yoke::plugin::v1::SessionMessage_StreamWithdraw* stream_withdraw) {
+  clear_kind();
+  if (stream_withdraw) {
+    set_has_stream_withdraw();
+    _impl_.kind_.stream_withdraw_ = stream_withdraw;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:yoke.plugin.v1.SessionMessage.stream_withdraw)
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamWithdraw* SessionMessage::_internal_mutable_stream_withdraw() {
+  if (!_internal_has_stream_withdraw()) {
+    clear_kind();
+    set_has_stream_withdraw();
+    _impl_.kind_.stream_withdraw_ = CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_StreamWithdraw >(GetArenaForAllocation());
+  }
+  return _impl_.kind_.stream_withdraw_;
+}
+inline ::yoke::plugin::v1::SessionMessage_StreamWithdraw* SessionMessage::mutable_stream_withdraw() {
+  ::yoke::plugin::v1::SessionMessage_StreamWithdraw* _msg = _internal_mutable_stream_withdraw();
+  // @@protoc_insertion_point(field_mutable:yoke.plugin.v1.SessionMessage.stream_withdraw)
   return _msg;
 }
 
@@ -5540,6 +6385,10 @@ inline Error::DetailCase Error::detail_case() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

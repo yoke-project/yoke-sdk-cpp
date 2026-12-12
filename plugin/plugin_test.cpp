@@ -789,7 +789,7 @@ void test_a_secret_the_unit_rewrites_is_replaced_in_place() {
     std::ofstream(path) << "first";
     yp::rewrite(path, "second");
     REQUIRE(check::read(path) == "second", "the value is ", check::read(path));
-    struct stat st {};
+    struct stat st{};
     REQUIRE(::stat(path.c_str(), &st) == 0 && (st.st_mode & 0777) == 0600, "the value's mode is not 0600");
     int entries = 0;
     for ([[maybe_unused]] const auto &e : fs::directory_iterator(dir)) {
@@ -809,6 +809,163 @@ void test_a_secret_the_unit_rewrites_is_replaced_in_place() {
         REQUIRE(check::read(path) == "second", "a failed rewrite left ", check::read(path));
     }
     fs::permissions(dir, fs::perms::owner_all, fs::perm_options::replace);
+}
+
+// A Plugin with a family of two members, labelled, that stops unwatched, and a family it is not granted.
+yp::Declaration cameras() {
+    yp::Declaration d;
+    d.id = "com.yoke.station.acquire";
+    yp::Stream video{"camera.video"};
+    video.max_frame = 4u << 20;
+    video.family = true;
+    video.instances = 2;
+    video.label = "image/jpeg";
+    video.stops_unwatched = true;
+    yp::Stream audio{"camera.audio"};
+    audio.family = true;
+    d.streams = {video, audio};
+    d.capabilities = {{"stream.video.publish", {yp::Governs::stream, "camera.video"}},
+                      {"stream.audio.publish", {yp::Governs::stream, "camera.audio"}}};
+    return d;
+}
+
+// A channel granting `camera.video` alone, and a unit of cameras against it whose Session is open.
+struct OpenedCameras {
+    std::unique_ptr<Channel> ch;
+    std::unique_ptr<Unit> unit;
+    OpenedCameras() {
+        Terms terms;
+        terms.granted.add_streams("camera.video");
+        terms.granted.add_capabilities("stream.video.publish");
+        ch = std::make_unique<Channel>(check::dir(), std::move(terms));
+        unit = Unit::start(cameras(), ch->getenv());
+        REQUIRE(ch->await(pluginv1::Envelope::kSession, 0, 5000) >= 0, "the Session was never opened");
+    }
+    ~OpenedCameras() {
+        unit.reset();
+        ch.reset();
+    }
+};
+
+// The code an act was refused with, or an empty code if it was not.
+template <typename Act> std::string refused_with(Act act) {
+    try {
+        act();
+    } catch (const yoke::Refusal &r) {
+        return r.code();
+    }
+    return {};
+}
+
+// The session messages of the kind given that arrived after *from, waiting for the next one.
+std::optional<pluginv1::SessionMessage> session_of(Channel &ch, pluginv1::SessionMessage::KindCase kind,
+                                                   std::size_t *from) {
+    for (;;) {
+        long i = ch.await(pluginv1::Envelope::kSession, *from, 3000);
+        if (i < 0) {
+            return std::nullopt;
+        }
+        *from = static_cast<std::size_t>(i) + 1;
+        pluginv1::Envelope e = ch.arrival(static_cast<std::size_t>(i));
+        if (e.session().kind_case() == kind) {
+            return e.session();
+        }
+    }
+}
+
+// std: yoke-sdk-cpp:the-plugin-library.23
+void test_a_family_is_declared_and_the_library_says_it_offers_families() {
+    std::string manifest = cameras().manifest(), plain = station.manifest();
+    REQUIRE(manifest.find("  - id: \"camera.video\"\n    max_frame: 4194304\n    family: true\n"
+                          "    instances: 2\n    label: \"image/jpeg\"\n    stops_unwatched: true\n") !=
+                std::string::npos,
+            "the Manifest is\n", manifest);
+    REQUIRE(manifest.find("  - id: \"camera.audio\"\n    family: true\ncapabilities:") != std::string::npos,
+            "the Manifest is\n", manifest);
+    for (const char *key : {"family", "instances", "label", "stops_unwatched"}) {
+        REQUIRE(plain.find(key) == std::string::npos, "a stream that is no family says ", key);
+    }
+    OpenedCameras o;
+    auto r = o.ch->request();
+    REQUIRE(r && r->families(), "the registration does not say the library offers families");
+}
+
+// std: yoke-sdk-cpp:the-plugin-library.24
+void test_an_offer_is_checked_in_the_cores_order_and_sent() {
+    OpenedCameras o;
+    Unit &u = *o.unit;
+    yp::Offered first = u.offer("camera.video", "usb-1-2");
+    REQUIRE(first.stream == "camera.video.usb-1-2" && first.family == "camera.video" &&
+                first.key == "usb-1-2" && first.max_frame == 4u << 20 && first.label == "image/jpeg",
+            "the first is offered as ", first.stream, ", ", first.max_frame, " bytes, ", first.label);
+    struct Case {
+        std::string family, key;
+        yp::Offer offer;
+        std::string code;
+    };
+    yp::Offer above;
+    above.max_frame = (4u << 20) + 1;
+    yp::Offer tabbed;
+    tabbed.label = "image\tjpeg";
+    const std::vector<Case> cases = {
+        {"camera.still", "usb-1", {}, "scope.undeclared"},
+        {"camera.audio", "mic-1", {}, "scope.withheld"},
+        {"camera.video", "USB_1", {}, "stream.member.key"},
+        {"camera.video", "usb-1-2", {}, "stream.member.offered"},
+        {"camera.video", "usb-2", above, "stream.member.max_frame"},
+        {"camera.video", "usb-2", tabbed, "stream.member.label"},
+    };
+    for (const auto &c : cases) {
+        std::string code = refused_with([&] { u.offer(c.family, c.key, c.offer); });
+        REQUIRE(code == c.code, "offering ", c.family, ".", c.key, " was refused ", code, ", not ", c.code);
+    }
+    yp::Offer narrower;
+    narrower.max_frame = 1u << 20;
+    narrower.label = "video/h264";
+    yp::Offered second = u.offer("camera.video", "usb-2", narrower);
+    REQUIRE(second.max_frame == 1u << 20 && second.label == "video/h264", "usb-2 is offered as ",
+            second.max_frame, " bytes, ", second.label);
+    REQUIRE(refused_with([&] { u.offer("camera.video", "usb-3"); }) == "stream.family.full",
+            "a third member was not refused stream.family.full");
+    std::size_t from = 0;
+    auto m = session_of(*o.ch, pluginv1::SessionMessage::kStreamOffer, &from);
+    REQUIRE(m && m->stream_offer().key() == "usb-1-2" && m->stream_offer().max_frame() == 0 &&
+                m->stream_offer().label().empty(),
+            "the first offer the Core was sent is not usb-1-2 naming nothing more");
+    m = session_of(*o.ch, pluginv1::SessionMessage::kStreamOffer, &from);
+    REQUIRE(m && m->stream_offer().key() == "usb-2" && m->stream_offer().max_frame() == 1u << 20 &&
+                m->stream_offer().label() == "video/h264",
+            "the second offer the Core was sent is not usb-2 with its own");
+    auto all = u.offers();
+    REQUIRE(all.size() == 2 && all[0].stream == "camera.video.usb-1-2" &&
+                all[1].stream == "camera.video.usb-2",
+            "the unit offers ", all.size(), " members");
+}
+
+// std: yoke-sdk-cpp:the-plugin-library.25
+void test_a_withdrawal_is_sent_and_ends_the_member() {
+    OpenedCameras o;
+    Unit &u = *o.unit;
+    Transports t;
+    u.offer("camera.video", "usb-1");
+    std::string id = activate(*o.ch, "camera.video.usb-1", ordered, t.ordered);
+    t.accept();
+    std::size_t from = 0;
+    auto a = ack_of(*o.ch, id, &from);
+    REQUIRE(a && a->outcome() == pluginv1::Ack::OUTCOME_DONE,
+            "the member's activation is not acknowledged as done");
+    u.emit("camera.video.usb-1", "frame");
+    u.withdraw("camera.video", "usb-1");
+    from = 0;
+    auto m = session_of(*o.ch, pluginv1::SessionMessage::kStreamWithdraw, &from);
+    REQUIRE(m && m->stream_withdraw().family() == "camera.video" && m->stream_withdraw().key() == "usb-1",
+            "the Core was not sent the withdrawal");
+    REQUIRE(emission_refused(u, "camera.video.usb-1", "late") == "stream.inactive",
+            "an emission on the withdrawn member was not refused stream.inactive");
+    REQUIRE(refused_with([&] { u.withdraw("camera.video", "usb-1"); }) == "stream.member.unknown",
+            "the second withdrawal was not refused stream.member.unknown");
+    REQUIRE(u.offers().empty(), "the unit still offers members");
+    u.offer("camera.video", "usb-1");
 }
 
 } // namespace
@@ -853,5 +1010,9 @@ int main() {
          test_a_declaration_says_what_it_uses_and_the_secrets_it_rewrites},
         {"yoke-sdk-cpp:the-plugin-library.21", test_a_question_surfaces_who_asked_its_deadline_and_its_chain},
         {"yoke-sdk-cpp:the-plugin-library.22", test_a_secret_the_unit_rewrites_is_replaced_in_place},
+        {"yoke-sdk-cpp:the-plugin-library.23",
+         test_a_family_is_declared_and_the_library_says_it_offers_families},
+        {"yoke-sdk-cpp:the-plugin-library.24", test_an_offer_is_checked_in_the_cores_order_and_sent},
+        {"yoke-sdk-cpp:the-plugin-library.25", test_a_withdrawal_is_sent_and_ends_the_member},
     });
 }

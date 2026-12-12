@@ -594,6 +594,47 @@ void test_a_stream_followed_is_subscribed_again_when_its_delivery_ends() {
             " times, subscribed ", subscribes.load(), " and released ", releases.load());
 }
 
+// std: yoke-sdk-cpp:the-interface-library.13
+void test_a_member_of_a_family_is_seen_with_its_label_and_started_by_its_name() {
+    Core c;
+    c.opening = opening_at(1);
+    auto *unit = c.opening.mutable_picture()->mutable_records(0)->mutable_unit();
+    auto *member = unit->mutable_observed()->add_offered();
+    member->set_stream("camera.video.usb-1-2");
+    member->set_family("camera.video");
+    member->set_label("image/jpeg");
+    std::mutex mu;
+    std::vector<std::string> asked;
+    c.answer = [&](const std::string &call, const iv1::Request &r, const Send &send) {
+        if (!r.has_stream_start()) {
+            return;
+        }
+        {
+            std::lock_guard<std::mutex> lock(mu);
+            asked.push_back(r.stream_start().stream());
+        }
+        iv1::Response resp;
+        resp.mutable_stream_start()->set_outcome(iv1::Acknowledged::OUTCOME_DONE);
+        send(answered(call, resp));
+    };
+    Served s(c);
+    auto a = yi::Attachment::attach(s.path, {}, 3s);
+    const auto &picture = a->picture();
+    REQUIRE(picture.records_size() == 1 && picture.records(0).unit().observed().offered_size() == 1,
+            "the picture's unit does not list one member: ", picture.ShortDebugString());
+    const auto &seen = picture.records(0).unit().observed().offered(0);
+    REQUIRE(seen.stream() == "camera.video.usb-1-2" && seen.family() == "camera.video" &&
+                seen.label() == "image/jpeg",
+            "the member is ", seen.ShortDebugString());
+    a->start_stream("acquire", seen.stream());
+    {
+        std::lock_guard<std::mutex> lock(mu);
+        REQUIRE(asked == std::vector<std::string>{"camera.video.usb-1-2"}, "the Core was asked to start ",
+                asked.size(), " streams");
+    }
+    a->close();
+}
+
 } // namespace
 
 // How many times the thread has given up the processor of its own accord: each wait that ended.
@@ -745,5 +786,7 @@ int main() {
         {"yoke-sdk-cpp:the-interface-library.11", test_a_question_may_name_its_cause},
         {"yoke-sdk-cpp:the-interface-library.12",
          test_a_stream_followed_is_subscribed_again_when_its_delivery_ends},
+        {"yoke-sdk-cpp:the-interface-library.13",
+         test_a_member_of_a_family_is_seen_with_its_label_and_started_by_its_name},
     });
 }

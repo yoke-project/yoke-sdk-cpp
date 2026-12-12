@@ -59,6 +59,36 @@ struct SessionMessage_RevokedDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SessionMessage_RevokedDefaultTypeInternal _SessionMessage_Revoked_default_instance_;
+PROTOBUF_CONSTEXPR SessionMessage_StreamOffer::SessionMessage_StreamOffer(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.family_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.key_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.label_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.max_frame_)*/uint64_t{0u}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct SessionMessage_StreamOfferDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SessionMessage_StreamOfferDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SessionMessage_StreamOfferDefaultTypeInternal() {}
+  union {
+    SessionMessage_StreamOffer _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SessionMessage_StreamOfferDefaultTypeInternal _SessionMessage_StreamOffer_default_instance_;
+PROTOBUF_CONSTEXPR SessionMessage_StreamWithdraw::SessionMessage_StreamWithdraw(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.family_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.key_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct SessionMessage_StreamWithdrawDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SessionMessage_StreamWithdrawDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SessionMessage_StreamWithdrawDefaultTypeInternal() {}
+  union {
+    SessionMessage_StreamWithdraw _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SessionMessage_StreamWithdrawDefaultTypeInternal _SessionMessage_StreamWithdraw_default_instance_;
 PROTOBUF_CONSTEXPR SessionMessage::SessionMessage(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.kind_)*/{}
@@ -276,7 +306,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace v1
 }  // namespace plugin
 }  // namespace yoke
-static ::_pb::Metadata file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[18];
+static ::_pb::Metadata file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[20];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_yoke_2fplugin_2fv1_2ffamilies_2eproto[3];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_yoke_2fplugin_2fv1_2ffamilies_2eproto = nullptr;
 
@@ -302,11 +332,31 @@ const uint32_t TableStruct_yoke_2fplugin_2fv1_2ffamilies_2eproto::offsets[] PROT
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_Revoked, _impl_.cause_),
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_Revoked, _impl_.line_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamOffer, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamOffer, _impl_.family_),
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamOffer, _impl_.key_),
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamOffer, _impl_.max_frame_),
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamOffer, _impl_.label_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamWithdraw, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamWithdraw, _impl_.family_),
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage_StreamWithdraw, _impl_.key_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage, _internal_metadata_),
   ~0u,  // no _extensions_
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::SessionMessage, _impl_._oneof_case_[0]),
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
@@ -436,27 +486,31 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 0, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage_Open)},
   { 6, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage_Close)},
   { 12, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage_Revoked)},
-  { 20, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage)},
-  { 30, -1, -1, sizeof(::yoke::plugin::v1::Control_Command)},
-  { 38, -1, -1, sizeof(::yoke::plugin::v1::Control_Activate)},
-  { 47, -1, -1, sizeof(::yoke::plugin::v1::Control_Stop)},
-  { 54, -1, -1, sizeof(::yoke::plugin::v1::Control)},
-  { 64, -1, -1, sizeof(::yoke::plugin::v1::Ack)},
-  { 72, -1, -1, sizeof(::yoke::plugin::v1::Query_Question)},
-  { 83, -1, -1, sizeof(::yoke::plugin::v1::Query_Answer)},
-  { 90, -1, -1, sizeof(::yoke::plugin::v1::Query)},
-  { 99, -1, -1, sizeof(::yoke::plugin::v1::Data)},
-  { 107, -1, -1, sizeof(::yoke::plugin::v1::Health)},
-  { 115, -1, -1, sizeof(::yoke::plugin::v1::Event)},
-  { 125, -1, -1, sizeof(::yoke::plugin::v1::Error_Divergence)},
-  { 132, -1, -1, sizeof(::yoke::plugin::v1::Error_Withheld)},
-  { 139, -1, -1, sizeof(::yoke::plugin::v1::Error)},
+  { 20, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage_StreamOffer)},
+  { 30, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage_StreamWithdraw)},
+  { 38, -1, -1, sizeof(::yoke::plugin::v1::SessionMessage)},
+  { 50, -1, -1, sizeof(::yoke::plugin::v1::Control_Command)},
+  { 58, -1, -1, sizeof(::yoke::plugin::v1::Control_Activate)},
+  { 67, -1, -1, sizeof(::yoke::plugin::v1::Control_Stop)},
+  { 74, -1, -1, sizeof(::yoke::plugin::v1::Control)},
+  { 84, -1, -1, sizeof(::yoke::plugin::v1::Ack)},
+  { 92, -1, -1, sizeof(::yoke::plugin::v1::Query_Question)},
+  { 103, -1, -1, sizeof(::yoke::plugin::v1::Query_Answer)},
+  { 110, -1, -1, sizeof(::yoke::plugin::v1::Query)},
+  { 119, -1, -1, sizeof(::yoke::plugin::v1::Data)},
+  { 127, -1, -1, sizeof(::yoke::plugin::v1::Health)},
+  { 135, -1, -1, sizeof(::yoke::plugin::v1::Event)},
+  { 145, -1, -1, sizeof(::yoke::plugin::v1::Error_Divergence)},
+  { 152, -1, -1, sizeof(::yoke::plugin::v1::Error_Withheld)},
+  { 159, -1, -1, sizeof(::yoke::plugin::v1::Error)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::yoke::plugin::v1::_SessionMessage_Open_default_instance_._instance,
   &::yoke::plugin::v1::_SessionMessage_Close_default_instance_._instance,
   &::yoke::plugin::v1::_SessionMessage_Revoked_default_instance_._instance,
+  &::yoke::plugin::v1::_SessionMessage_StreamOffer_default_instance_._instance,
+  &::yoke::plugin::v1::_SessionMessage_StreamWithdraw_default_instance_._instance,
   &::yoke::plugin::v1::_SessionMessage_default_instance_._instance,
   &::yoke::plugin::v1::_Control_Command_default_instance_._instance,
   &::yoke::plugin::v1::_Control_Activate_default_instance_._instance,
@@ -476,58 +530,64 @@ static const ::_pb::Message* const file_default_instances[] = {
 
 const char descriptor_table_protodef_yoke_2fplugin_2fv1_2ffamilies_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\035yoke/plugin/v1/families.proto\022\016yoke.pl"
-  "ugin.v1\"\262\003\n\016SessionMessage\0223\n\004open\030\001 \001(\013"
+  "ugin.v1\"\275\005\n\016SessionMessage\0223\n\004open\030\001 \001(\013"
   "2#.yoke.plugin.v1.SessionMessage.OpenH\000\022"
   "5\n\005close\030\002 \001(\0132$.yoke.plugin.v1.SessionM"
   "essage.CloseH\000\0229\n\007revoked\030\003 \001(\0132&.yoke.p"
-  "lugin.v1.SessionMessage.RevokedH\000\032\006\n\004Ope"
-  "n\032\007\n\005Close\032\337\001\n\007Revoked\022;\n\005cause\030\001 \001(\0162,."
-  "yoke.plugin.v1.SessionMessage.Revoked.Ca"
-  "use\022\014\n\004line\030\002 \001(\t\"\210\001\n\005Cause\022\025\n\021CAUSE_UNS"
-  "PECIFIED\020\000\022\027\n\023CAUSE_LIVENESS_LOST\020\001\022\031\n\025C"
-  "AUSE_PLUGIN_DISABLED\020\002\022\030\n\024CAUSE_SCOPE_EX"
-  "CEEDED\020\003\022\032\n\026CAUSE_PROTOCOL_FAILURE\020\004B\006\n\004"
-  "kind\"\206\004\n\007Control\0222\n\007command\030\001 \001(\0132\037.yoke"
-  ".plugin.v1.Control.CommandH\000\0224\n\010activate"
-  "\030\002 \001(\0132 .yoke.plugin.v1.Control.Activate"
-  "H\000\022,\n\004stop\030\003 \001(\0132\034.yoke.plugin.v1.Contro"
-  "l.StopH\000\032(\n\007Command\022\014\n\004type\030\001 \001(\t\022\017\n\007pay"
-  "load\030\002 \001(\014\032\230\002\n\010Activate\022\016\n\006stream\030\001 \001(\t\022"
-  "=\n\ttransport\030\002 \001(\0162*.yoke.plugin.v1.Cont"
-  "rol.Activate.Transport\022\017\n\007address\030\003 \001(\t\""
-  "\253\001\n\tTransport\022\031\n\025TRANSPORT_UNSPECIFIED\020\000"
-  "\022\025\n\021TRANSPORT_ORDERED\020\001\022\024\n\020TRANSPORT_FRA"
-  "MED\020\002\022\033\n\027TRANSPORT_SHARED_OBJECT\020\003\022\034\n\030TR"
-  "ANSPORT_ORDERED_STREAM\020\004\022\033\n\027TRANSPORT_FR"
-  "AMED_STREAM\020\005\032\026\n\004Stop\022\016\n\006stream\030\001 \001(\tB\006\n"
-  "\004kind\"\241\001\n\003Ack\022,\n\007outcome\030\001 \001(\0162\033.yoke.pl"
-  "ugin.v1.Ack.Outcome\022\014\n\004line\030\002 \001(\t\"^\n\007Out"
-  "come\022\027\n\023OUTCOME_UNSPECIFIED\020\000\022\024\n\020OUTCOME"
-  "_ACCEPTED\020\001\022\020\n\014OUTCOME_DONE\020\002\022\022\n\016OUTCOME"
-  "_FAILED\020\003\"\351\001\n\005Query\0222\n\010question\030\001 \001(\0132\036."
-  "yoke.plugin.v1.Query.QuestionH\000\022.\n\006answe"
-  "r\030\002 \001(\0132\034.yoke.plugin.v1.Query.AnswerH\000\032"
-  "Y\n\010Question\022\014\n\004type\030\001 \001(\t\022\017\n\007payload\030\002 \001"
-  "(\014\022\r\n\005asker\030\003 \001(\t\022\020\n\010deadline\030\004 \001(\004\022\r\n\005c"
-  "hain\030\005 \001(\t\032\031\n\006Answer\022\017\n\007payload\030\001 \001(\014B\006\n"
-  "\004kind\")\n\004Data\022\020\n\010sequence\030\001 \001(\004\022\017\n\007paylo"
-  "ad\030\002 \001(\014\"%\n\006Health\022\r\n\005grade\030\001 \001(\r\022\014\n\004lin"
-  "e\030\002 \001(\t\"K\n\005Event\022\022\n\noccurrence\030\001 \001(\t\022\020\n\010"
-  "severity\030\002 \001(\r\022\014\n\004line\030\003 \001(\t\022\016\n\006detail\030\004"
-  " \001(\014\"\322\001\n\005Error\022\014\n\004code\030\001 \001(\t\022\017\n\007message\030"
-  "\002 \001(\t\0225\n\tdivergent\030\003 \001(\0132 .yoke.plugin.v"
-  "1.Error.DivergenceH\000\0222\n\010withheld\030\004 \001(\0132\036"
-  ".yoke.plugin.v1.Error.WithheldH\000\032\033\n\nDive"
-  "rgence\022\r\n\005items\030\001 \003(\t\032\030\n\010Withheld\022\014\n\004ite"
-  "m\030\001 \001(\tB\010\n\006detailB<Z:github.com/yoke-pro"
-  "ject/yoke/proto/yoke/plugin/v1;pluginv1b"
-  "\006proto3"
+  "lugin.v1.SessionMessage.RevokedH\000\022B\n\014str"
+  "eam_offer\030\004 \001(\0132*.yoke.plugin.v1.Session"
+  "Message.StreamOfferH\000\022H\n\017stream_withdraw"
+  "\030\005 \001(\0132-.yoke.plugin.v1.SessionMessage.S"
+  "treamWithdrawH\000\032\006\n\004Open\032\007\n\005Close\032\337\001\n\007Rev"
+  "oked\022;\n\005cause\030\001 \001(\0162,.yoke.plugin.v1.Ses"
+  "sionMessage.Revoked.Cause\022\014\n\004line\030\002 \001(\t\""
+  "\210\001\n\005Cause\022\025\n\021CAUSE_UNSPECIFIED\020\000\022\027\n\023CAUS"
+  "E_LIVENESS_LOST\020\001\022\031\n\025CAUSE_PLUGIN_DISABL"
+  "ED\020\002\022\030\n\024CAUSE_SCOPE_EXCEEDED\020\003\022\032\n\026CAUSE_"
+  "PROTOCOL_FAILURE\020\004\032L\n\013StreamOffer\022\016\n\006fam"
+  "ily\030\001 \001(\t\022\013\n\003key\030\002 \001(\t\022\021\n\tmax_frame\030\003 \001("
+  "\004\022\r\n\005label\030\004 \001(\t\032-\n\016StreamWithdraw\022\016\n\006fa"
+  "mily\030\001 \001(\t\022\013\n\003key\030\002 \001(\tB\006\n\004kind\"\206\004\n\007Cont"
+  "rol\0222\n\007command\030\001 \001(\0132\037.yoke.plugin.v1.Co"
+  "ntrol.CommandH\000\0224\n\010activate\030\002 \001(\0132 .yoke"
+  ".plugin.v1.Control.ActivateH\000\022,\n\004stop\030\003 "
+  "\001(\0132\034.yoke.plugin.v1.Control.StopH\000\032(\n\007C"
+  "ommand\022\014\n\004type\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\032\230\002"
+  "\n\010Activate\022\016\n\006stream\030\001 \001(\t\022=\n\ttransport\030"
+  "\002 \001(\0162*.yoke.plugin.v1.Control.Activate."
+  "Transport\022\017\n\007address\030\003 \001(\t\"\253\001\n\tTransport"
+  "\022\031\n\025TRANSPORT_UNSPECIFIED\020\000\022\025\n\021TRANSPORT"
+  "_ORDERED\020\001\022\024\n\020TRANSPORT_FRAMED\020\002\022\033\n\027TRAN"
+  "SPORT_SHARED_OBJECT\020\003\022\034\n\030TRANSPORT_ORDER"
+  "ED_STREAM\020\004\022\033\n\027TRANSPORT_FRAMED_STREAM\020\005"
+  "\032\026\n\004Stop\022\016\n\006stream\030\001 \001(\tB\006\n\004kind\"\241\001\n\003Ack"
+  "\022,\n\007outcome\030\001 \001(\0162\033.yoke.plugin.v1.Ack.O"
+  "utcome\022\014\n\004line\030\002 \001(\t\"^\n\007Outcome\022\027\n\023OUTCO"
+  "ME_UNSPECIFIED\020\000\022\024\n\020OUTCOME_ACCEPTED\020\001\022\020"
+  "\n\014OUTCOME_DONE\020\002\022\022\n\016OUTCOME_FAILED\020\003\"\351\001\n"
+  "\005Query\0222\n\010question\030\001 \001(\0132\036.yoke.plugin.v"
+  "1.Query.QuestionH\000\022.\n\006answer\030\002 \001(\0132\034.yok"
+  "e.plugin.v1.Query.AnswerH\000\032Y\n\010Question\022\014"
+  "\n\004type\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\022\r\n\005asker\030\003"
+  " \001(\t\022\020\n\010deadline\030\004 \001(\004\022\r\n\005chain\030\005 \001(\t\032\031\n"
+  "\006Answer\022\017\n\007payload\030\001 \001(\014B\006\n\004kind\")\n\004Data"
+  "\022\020\n\010sequence\030\001 \001(\004\022\017\n\007payload\030\002 \001(\014\"%\n\006H"
+  "ealth\022\r\n\005grade\030\001 \001(\r\022\014\n\004line\030\002 \001(\t\"K\n\005Ev"
+  "ent\022\022\n\noccurrence\030\001 \001(\t\022\020\n\010severity\030\002 \001("
+  "\r\022\014\n\004line\030\003 \001(\t\022\016\n\006detail\030\004 \001(\014\"\322\001\n\005Erro"
+  "r\022\014\n\004code\030\001 \001(\t\022\017\n\007message\030\002 \001(\t\0225\n\tdive"
+  "rgent\030\003 \001(\0132 .yoke.plugin.v1.Error.Diver"
+  "genceH\000\0222\n\010withheld\030\004 \001(\0132\036.yoke.plugin."
+  "v1.Error.WithheldH\000\032\033\n\nDivergence\022\r\n\005ite"
+  "ms\030\001 \003(\t\032\030\n\010Withheld\022\014\n\004item\030\001 \001(\tB\010\n\006de"
+  "tailB<Z:github.com/yoke-project/yoke/pro"
+  "to/yoke/plugin/v1;pluginv1b\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto = {
-    false, false, 1847, descriptor_table_protodef_yoke_2fplugin_2fv1_2ffamilies_2eproto,
+    false, false, 2114, descriptor_table_protodef_yoke_2fplugin_2fv1_2ffamilies_2eproto,
     "yoke/plugin/v1/families.proto",
-    &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once, nullptr, 0, 18,
+    &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once, nullptr, 0, 20,
     schemas, file_default_instances, TableStruct_yoke_2fplugin_2fv1_2ffamilies_2eproto::offsets,
     file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto, file_level_enum_descriptors_yoke_2fplugin_2fv1_2ffamilies_2eproto,
     file_level_service_descriptors_yoke_2fplugin_2fv1_2ffamilies_2eproto,
@@ -938,11 +998,596 @@ void SessionMessage_Revoked::InternalSwap(SessionMessage_Revoked* other) {
 
 // ===================================================================
 
+class SessionMessage_StreamOffer::_Internal {
+ public:
+};
+
+SessionMessage_StreamOffer::SessionMessage_StreamOffer(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:yoke.plugin.v1.SessionMessage.StreamOffer)
+}
+SessionMessage_StreamOffer::SessionMessage_StreamOffer(const SessionMessage_StreamOffer& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  SessionMessage_StreamOffer* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.family_){}
+    , decltype(_impl_.key_){}
+    , decltype(_impl_.label_){}
+    , decltype(_impl_.max_frame_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.family_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.family_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_family().empty()) {
+    _this->_impl_.family_.Set(from._internal_family(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.key_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.key_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_key().empty()) {
+    _this->_impl_.key_.Set(from._internal_key(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.label_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.label_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_label().empty()) {
+    _this->_impl_.label_.Set(from._internal_label(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.max_frame_ = from._impl_.max_frame_;
+  // @@protoc_insertion_point(copy_constructor:yoke.plugin.v1.SessionMessage.StreamOffer)
+}
+
+inline void SessionMessage_StreamOffer::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.family_){}
+    , decltype(_impl_.key_){}
+    , decltype(_impl_.label_){}
+    , decltype(_impl_.max_frame_){uint64_t{0u}}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.family_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.family_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.key_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.key_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.label_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.label_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+SessionMessage_StreamOffer::~SessionMessage_StreamOffer() {
+  // @@protoc_insertion_point(destructor:yoke.plugin.v1.SessionMessage.StreamOffer)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void SessionMessage_StreamOffer::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.family_.Destroy();
+  _impl_.key_.Destroy();
+  _impl_.label_.Destroy();
+}
+
+void SessionMessage_StreamOffer::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void SessionMessage_StreamOffer::Clear() {
+// @@protoc_insertion_point(message_clear_start:yoke.plugin.v1.SessionMessage.StreamOffer)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.family_.ClearToEmpty();
+  _impl_.key_.ClearToEmpty();
+  _impl_.label_.ClearToEmpty();
+  _impl_.max_frame_ = uint64_t{0u};
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SessionMessage_StreamOffer::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string family = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_family();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "yoke.plugin.v1.SessionMessage.StreamOffer.family"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string key = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_key();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "yoke.plugin.v1.SessionMessage.StreamOffer.key"));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 max_frame = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.max_frame_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string label = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          auto str = _internal_mutable_label();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "yoke.plugin.v1.SessionMessage.StreamOffer.label"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* SessionMessage_StreamOffer::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:yoke.plugin.v1.SessionMessage.StreamOffer)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string family = 1;
+  if (!this->_internal_family().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_family().data(), static_cast<int>(this->_internal_family().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "yoke.plugin.v1.SessionMessage.StreamOffer.family");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_family(), target);
+  }
+
+  // string key = 2;
+  if (!this->_internal_key().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_key().data(), static_cast<int>(this->_internal_key().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "yoke.plugin.v1.SessionMessage.StreamOffer.key");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_key(), target);
+  }
+
+  // uint64 max_frame = 3;
+  if (this->_internal_max_frame() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(3, this->_internal_max_frame(), target);
+  }
+
+  // string label = 4;
+  if (!this->_internal_label().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_label().data(), static_cast<int>(this->_internal_label().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "yoke.plugin.v1.SessionMessage.StreamOffer.label");
+    target = stream->WriteStringMaybeAliased(
+        4, this->_internal_label(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:yoke.plugin.v1.SessionMessage.StreamOffer)
+  return target;
+}
+
+size_t SessionMessage_StreamOffer::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:yoke.plugin.v1.SessionMessage.StreamOffer)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string family = 1;
+  if (!this->_internal_family().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_family());
+  }
+
+  // string key = 2;
+  if (!this->_internal_key().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_key());
+  }
+
+  // string label = 4;
+  if (!this->_internal_label().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_label());
+  }
+
+  // uint64 max_frame = 3;
+  if (this->_internal_max_frame() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_max_frame());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SessionMessage_StreamOffer::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    SessionMessage_StreamOffer::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SessionMessage_StreamOffer::GetClassData() const { return &_class_data_; }
+
+
+void SessionMessage_StreamOffer::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<SessionMessage_StreamOffer*>(&to_msg);
+  auto& from = static_cast<const SessionMessage_StreamOffer&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:yoke.plugin.v1.SessionMessage.StreamOffer)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_family().empty()) {
+    _this->_internal_set_family(from._internal_family());
+  }
+  if (!from._internal_key().empty()) {
+    _this->_internal_set_key(from._internal_key());
+  }
+  if (!from._internal_label().empty()) {
+    _this->_internal_set_label(from._internal_label());
+  }
+  if (from._internal_max_frame() != 0) {
+    _this->_internal_set_max_frame(from._internal_max_frame());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SessionMessage_StreamOffer::CopyFrom(const SessionMessage_StreamOffer& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:yoke.plugin.v1.SessionMessage.StreamOffer)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionMessage_StreamOffer::IsInitialized() const {
+  return true;
+}
+
+void SessionMessage_StreamOffer::InternalSwap(SessionMessage_StreamOffer* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.family_, lhs_arena,
+      &other->_impl_.family_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.key_, lhs_arena,
+      &other->_impl_.key_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.label_, lhs_arena,
+      &other->_impl_.label_, rhs_arena
+  );
+  swap(_impl_.max_frame_, other->_impl_.max_frame_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SessionMessage_StreamOffer::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[3]);
+}
+
+// ===================================================================
+
+class SessionMessage_StreamWithdraw::_Internal {
+ public:
+};
+
+SessionMessage_StreamWithdraw::SessionMessage_StreamWithdraw(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+}
+SessionMessage_StreamWithdraw::SessionMessage_StreamWithdraw(const SessionMessage_StreamWithdraw& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  SessionMessage_StreamWithdraw* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.family_){}
+    , decltype(_impl_.key_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.family_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.family_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_family().empty()) {
+    _this->_impl_.family_.Set(from._internal_family(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.key_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.key_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_key().empty()) {
+    _this->_impl_.key_.Set(from._internal_key(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+}
+
+inline void SessionMessage_StreamWithdraw::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.family_){}
+    , decltype(_impl_.key_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.family_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.family_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.key_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.key_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+SessionMessage_StreamWithdraw::~SessionMessage_StreamWithdraw() {
+  // @@protoc_insertion_point(destructor:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void SessionMessage_StreamWithdraw::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.family_.Destroy();
+  _impl_.key_.Destroy();
+}
+
+void SessionMessage_StreamWithdraw::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void SessionMessage_StreamWithdraw::Clear() {
+// @@protoc_insertion_point(message_clear_start:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.family_.ClearToEmpty();
+  _impl_.key_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* SessionMessage_StreamWithdraw::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string family = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_family();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "yoke.plugin.v1.SessionMessage.StreamWithdraw.family"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string key = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_key();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "yoke.plugin.v1.SessionMessage.StreamWithdraw.key"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* SessionMessage_StreamWithdraw::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string family = 1;
+  if (!this->_internal_family().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_family().data(), static_cast<int>(this->_internal_family().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "yoke.plugin.v1.SessionMessage.StreamWithdraw.family");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_family(), target);
+  }
+
+  // string key = 2;
+  if (!this->_internal_key().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_key().data(), static_cast<int>(this->_internal_key().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "yoke.plugin.v1.SessionMessage.StreamWithdraw.key");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_key(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  return target;
+}
+
+size_t SessionMessage_StreamWithdraw::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string family = 1;
+  if (!this->_internal_family().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_family());
+  }
+
+  // string key = 2;
+  if (!this->_internal_key().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_key());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SessionMessage_StreamWithdraw::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    SessionMessage_StreamWithdraw::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SessionMessage_StreamWithdraw::GetClassData() const { return &_class_data_; }
+
+
+void SessionMessage_StreamWithdraw::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<SessionMessage_StreamWithdraw*>(&to_msg);
+  auto& from = static_cast<const SessionMessage_StreamWithdraw&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_family().empty()) {
+    _this->_internal_set_family(from._internal_family());
+  }
+  if (!from._internal_key().empty()) {
+    _this->_internal_set_key(from._internal_key());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SessionMessage_StreamWithdraw::CopyFrom(const SessionMessage_StreamWithdraw& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:yoke.plugin.v1.SessionMessage.StreamWithdraw)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SessionMessage_StreamWithdraw::IsInitialized() const {
+  return true;
+}
+
+void SessionMessage_StreamWithdraw::InternalSwap(SessionMessage_StreamWithdraw* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.family_, lhs_arena,
+      &other->_impl_.family_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.key_, lhs_arena,
+      &other->_impl_.key_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SessionMessage_StreamWithdraw::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[4]);
+}
+
+// ===================================================================
+
 class SessionMessage::_Internal {
  public:
   static const ::yoke::plugin::v1::SessionMessage_Open& open(const SessionMessage* msg);
   static const ::yoke::plugin::v1::SessionMessage_Close& close(const SessionMessage* msg);
   static const ::yoke::plugin::v1::SessionMessage_Revoked& revoked(const SessionMessage* msg);
+  static const ::yoke::plugin::v1::SessionMessage_StreamOffer& stream_offer(const SessionMessage* msg);
+  static const ::yoke::plugin::v1::SessionMessage_StreamWithdraw& stream_withdraw(const SessionMessage* msg);
 };
 
 const ::yoke::plugin::v1::SessionMessage_Open&
@@ -956,6 +1601,14 @@ SessionMessage::_Internal::close(const SessionMessage* msg) {
 const ::yoke::plugin::v1::SessionMessage_Revoked&
 SessionMessage::_Internal::revoked(const SessionMessage* msg) {
   return *msg->_impl_.kind_.revoked_;
+}
+const ::yoke::plugin::v1::SessionMessage_StreamOffer&
+SessionMessage::_Internal::stream_offer(const SessionMessage* msg) {
+  return *msg->_impl_.kind_.stream_offer_;
+}
+const ::yoke::plugin::v1::SessionMessage_StreamWithdraw&
+SessionMessage::_Internal::stream_withdraw(const SessionMessage* msg) {
+  return *msg->_impl_.kind_.stream_withdraw_;
 }
 void SessionMessage::set_allocated_open(::yoke::plugin::v1::SessionMessage_Open* open) {
   ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
@@ -1002,6 +1655,36 @@ void SessionMessage::set_allocated_revoked(::yoke::plugin::v1::SessionMessage_Re
   }
   // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.revoked)
 }
+void SessionMessage::set_allocated_stream_offer(::yoke::plugin::v1::SessionMessage_StreamOffer* stream_offer) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_kind();
+  if (stream_offer) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(stream_offer);
+    if (message_arena != submessage_arena) {
+      stream_offer = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, stream_offer, submessage_arena);
+    }
+    set_has_stream_offer();
+    _impl_.kind_.stream_offer_ = stream_offer;
+  }
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.stream_offer)
+}
+void SessionMessage::set_allocated_stream_withdraw(::yoke::plugin::v1::SessionMessage_StreamWithdraw* stream_withdraw) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_kind();
+  if (stream_withdraw) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(stream_withdraw);
+    if (message_arena != submessage_arena) {
+      stream_withdraw = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, stream_withdraw, submessage_arena);
+    }
+    set_has_stream_withdraw();
+    _impl_.kind_.stream_withdraw_ = stream_withdraw;
+  }
+  // @@protoc_insertion_point(field_set_allocated:yoke.plugin.v1.SessionMessage.stream_withdraw)
+}
 SessionMessage::SessionMessage(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -1032,6 +1715,16 @@ SessionMessage::SessionMessage(const SessionMessage& from)
     case kRevoked: {
       _this->_internal_mutable_revoked()->::yoke::plugin::v1::SessionMessage_Revoked::MergeFrom(
           from._internal_revoked());
+      break;
+    }
+    case kStreamOffer: {
+      _this->_internal_mutable_stream_offer()->::yoke::plugin::v1::SessionMessage_StreamOffer::MergeFrom(
+          from._internal_stream_offer());
+      break;
+    }
+    case kStreamWithdraw: {
+      _this->_internal_mutable_stream_withdraw()->::yoke::plugin::v1::SessionMessage_StreamWithdraw::MergeFrom(
+          from._internal_stream_withdraw());
       break;
     }
     case KIND_NOT_SET: {
@@ -1094,6 +1787,18 @@ void SessionMessage::clear_kind() {
       }
       break;
     }
+    case kStreamOffer: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.kind_.stream_offer_;
+      }
+      break;
+    }
+    case kStreamWithdraw: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.kind_.stream_withdraw_;
+      }
+      break;
+    }
     case KIND_NOT_SET: {
       break;
     }
@@ -1138,6 +1843,22 @@ const char* SessionMessage::_InternalParse(const char* ptr, ::_pbi::ParseContext
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
           ptr = ctx->ParseMessage(_internal_mutable_revoked(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .yoke.plugin.v1.SessionMessage.StreamOffer stream_offer = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr = ctx->ParseMessage(_internal_mutable_stream_offer(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .yoke.plugin.v1.SessionMessage.StreamWithdraw stream_withdraw = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr = ctx->ParseMessage(_internal_mutable_stream_withdraw(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -1192,6 +1913,20 @@ uint8_t* SessionMessage::_InternalSerialize(
         _Internal::revoked(this).GetCachedSize(), target, stream);
   }
 
+  // .yoke.plugin.v1.SessionMessage.StreamOffer stream_offer = 4;
+  if (_internal_has_stream_offer()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, _Internal::stream_offer(this),
+        _Internal::stream_offer(this).GetCachedSize(), target, stream);
+  }
+
+  // .yoke.plugin.v1.SessionMessage.StreamWithdraw stream_withdraw = 5;
+  if (_internal_has_stream_withdraw()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(5, _Internal::stream_withdraw(this),
+        _Internal::stream_withdraw(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1228,6 +1963,20 @@ size_t SessionMessage::ByteSizeLong() const {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
           *_impl_.kind_.revoked_);
+      break;
+    }
+    // .yoke.plugin.v1.SessionMessage.StreamOffer stream_offer = 4;
+    case kStreamOffer: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.kind_.stream_offer_);
+      break;
+    }
+    // .yoke.plugin.v1.SessionMessage.StreamWithdraw stream_withdraw = 5;
+    case kStreamWithdraw: {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.kind_.stream_withdraw_);
       break;
     }
     case KIND_NOT_SET: {
@@ -1268,6 +2017,16 @@ void SessionMessage::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const :
           from._internal_revoked());
       break;
     }
+    case kStreamOffer: {
+      _this->_internal_mutable_stream_offer()->::yoke::plugin::v1::SessionMessage_StreamOffer::MergeFrom(
+          from._internal_stream_offer());
+      break;
+    }
+    case kStreamWithdraw: {
+      _this->_internal_mutable_stream_withdraw()->::yoke::plugin::v1::SessionMessage_StreamWithdraw::MergeFrom(
+          from._internal_stream_withdraw());
+      break;
+    }
     case KIND_NOT_SET: {
       break;
     }
@@ -1296,7 +2055,7 @@ void SessionMessage::InternalSwap(SessionMessage* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionMessage::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[3]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[5]);
 }
 
 // ===================================================================
@@ -1544,7 +2303,7 @@ void Control_Command::InternalSwap(Control_Command* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Control_Command::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[4]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[6]);
 }
 
 // ===================================================================
@@ -1827,7 +2586,7 @@ void Control_Activate::InternalSwap(Control_Activate* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Control_Activate::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[5]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[7]);
 }
 
 // ===================================================================
@@ -2030,7 +2789,7 @@ void Control_Stop::InternalSwap(Control_Stop* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Control_Stop::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[6]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[8]);
 }
 
 // ===================================================================
@@ -2393,7 +3152,7 @@ void Control::InternalSwap(Control* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Control::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[7]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[9]);
 }
 
 // ===================================================================
@@ -2626,7 +3385,7 @@ void Ack::InternalSwap(Ack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Ack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[8]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[10]);
 }
 
 // ===================================================================
@@ -3001,7 +3760,7 @@ void Query_Question::InternalSwap(Query_Question* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Query_Question::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[9]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[11]);
 }
 
 // ===================================================================
@@ -3199,7 +3958,7 @@ void Query_Answer::InternalSwap(Query_Answer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Query_Answer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[10]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[12]);
 }
 
 // ===================================================================
@@ -3504,7 +4263,7 @@ void Query::InternalSwap(Query* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Query::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[11]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[13]);
 }
 
 // ===================================================================
@@ -3729,7 +4488,7 @@ void Data::InternalSwap(Data* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Data::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[12]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[14]);
 }
 
 // ===================================================================
@@ -3959,7 +4718,7 @@ void Health::InternalSwap(Health* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Health::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[13]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[15]);
 }
 
 // ===================================================================
@@ -4284,7 +5043,7 @@ void Event::InternalSwap(Event* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Event::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[14]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[16]);
 }
 
 // ===================================================================
@@ -4474,7 +5233,7 @@ void Error_Divergence::InternalSwap(Error_Divergence* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Error_Divergence::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[15]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[17]);
 }
 
 // ===================================================================
@@ -4677,7 +5436,7 @@ void Error_Withheld::InternalSwap(Error_Withheld* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Error_Withheld::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[16]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[18]);
 }
 
 // ===================================================================
@@ -5084,7 +5843,7 @@ void Error::InternalSwap(Error* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Error::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_getter, &descriptor_table_yoke_2fplugin_2fv1_2ffamilies_2eproto_once,
-      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[17]);
+      file_level_metadata_yoke_2fplugin_2fv1_2ffamilies_2eproto[19]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -5103,6 +5862,14 @@ Arena::CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_Close >(Arena* are
 template<> PROTOBUF_NOINLINE ::yoke::plugin::v1::SessionMessage_Revoked*
 Arena::CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_Revoked >(Arena* arena) {
   return Arena::CreateMessageInternal< ::yoke::plugin::v1::SessionMessage_Revoked >(arena);
+}
+template<> PROTOBUF_NOINLINE ::yoke::plugin::v1::SessionMessage_StreamOffer*
+Arena::CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_StreamOffer >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::yoke::plugin::v1::SessionMessage_StreamOffer >(arena);
+}
+template<> PROTOBUF_NOINLINE ::yoke::plugin::v1::SessionMessage_StreamWithdraw*
+Arena::CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage_StreamWithdraw >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::yoke::plugin::v1::SessionMessage_StreamWithdraw >(arena);
 }
 template<> PROTOBUF_NOINLINE ::yoke::plugin::v1::SessionMessage*
 Arena::CreateMaybeMessage< ::yoke::plugin::v1::SessionMessage >(Arena* arena) {

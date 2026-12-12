@@ -35,6 +35,7 @@ PROTOBUF_CONSTEXPR RegisterRequest::RegisterRequest(
   , /*decltype(_impl_.sdk_line_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.declared_)*/nullptr
   , /*decltype(_impl_.protocol_)*/0u
+  , /*decltype(_impl_.families_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct RegisterRequestDefaultTypeInternal {
   PROTOBUF_CONSTEXPR RegisterRequestDefaultTypeInternal()
@@ -119,6 +120,7 @@ const uint32_t TableStruct_yoke_2fplugin_2fv1_2fregister_2eproto::offsets[] PROT
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::RegisterRequest, _impl_.sdk_line_),
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::RegisterRequest, _impl_.declared_),
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::RegisterRequest, _impl_.transports_),
+  PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::RegisterRequest, _impl_.families_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::yoke::plugin::v1::Surface, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -155,9 +157,9 @@ const uint32_t TableStruct_yoke_2fplugin_2fv1_2fregister_2eproto::offsets[] PROT
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::yoke::plugin::v1::RegisterRequest)},
-  { 15, -1, -1, sizeof(::yoke::plugin::v1::Surface)},
-  { 26, -1, -1, sizeof(::yoke::plugin::v1::RegisterResponse)},
-  { 40, -1, -1, sizeof(::yoke::plugin::v1::HeartbeatTerms)},
+  { 16, -1, -1, sizeof(::yoke::plugin::v1::Surface)},
+  { 27, -1, -1, sizeof(::yoke::plugin::v1::RegisterResponse)},
+  { 41, -1, -1, sizeof(::yoke::plugin::v1::HeartbeatTerms)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -170,40 +172,40 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_yoke_2fplugin_2fv1_2fregister_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\035yoke/plugin/v1/register.proto\022\016yoke.pl"
   "ugin.v1\032\036google/protobuf/duration.proto\032"
-  "\035yoke/plugin/v1/families.proto\"\371\001\n\017Regis"
+  "\035yoke/plugin/v1/families.proto\"\213\002\n\017Regis"
   "terRequest\022\016\n\006plugin\030\001 \001(\t\022\014\n\004unit\030\002 \001(\t"
   "\022\r\n\005token\030\003 \001(\t\022\020\n\010protocol\030\004 \001(\r\022\030\n\020art"
   "ifact_version\030\005 \001(\t\022\020\n\010language\030\006 \001(\t\022\020\n"
   "\010sdk_line\030\007 \001(\t\022)\n\010declared\030\010 \001(\0132\027.yoke"
   ".plugin.v1.Surface\022>\n\ntransports\030\t \003(\0162*"
   ".yoke.plugin.v1.Control.Activate.Transpo"
-  "rt\"h\n\007Surface\022\024\n\014capabilities\030\001 \003(\t\022\017\n\007s"
-  "treams\030\002 \003(\t\022\020\n\010commands\030\003 \003(\t\022\017\n\007querie"
-  "s\030\004 \003(\t\022\023\n\013occurrences\030\005 \003(\t\"\245\003\n\020Registe"
-  "rResponse\0229\n\007outcome\030\001 \001(\0162(.yoke.plugin"
-  ".v1.RegisterResponse.Outcome\022$\n\005stage\030\002 "
-  "\001(\0162\025.yoke.plugin.v1.Stage\022\014\n\004code\030\003 \001(\t"
-  "\022\017\n\007message\030\004 \001(\t\022\022\n\nsession_id\030\005 \001(\t\022(\n"
-  "\007granted\030\006 \001(\0132\027.yoke.plugin.v1.Surface\022"
-  ")\n\010withheld\030\007 \001(\0132\027.yoke.plugin.v1.Surfa"
-  "ce\0221\n\theartbeat\030\010 \001(\0132\036.yoke.plugin.v1.H"
-  "eartbeatTerms\"u\n\007Outcome\022\027\n\023OUTCOME_UNSP"
-  "ECIFIED\020\000\022\024\n\020OUTCOME_ACCEPTED\020\001\022&\n\"OUTCO"
-  "ME_ACCEPTED_WITH_RESTRICTIONS\020\002\022\023\n\017OUTCO"
-  "ME_REFUSED\020\003\"P\n\016HeartbeatTerms\022+\n\010interv"
-  "al\030\001 \001(\0132\031.google.protobuf.Duration\022\021\n\tt"
-  "olerance\030\002 \001(\r*\217\002\n\005Stage\022\025\n\021STAGE_UNSPEC"
-  "IFIED\020\000\022\024\n\020STAGE_STRUCTURAL\020\001\022\022\n\016STAGE_I"
-  "DENTITY\020\002\022\036\n\032STAGE_ADMINISTRATIVE_STATE\020"
-  "\003\022\030\n\024STAGE_AUTHENTICATION\020\004\022\027\n\023STAGE_COM"
-  "PATIBILITY\020\005\022!\n\035STAGE_DECLARATION_CONSIS"
-  "TENCY\020\006\022\027\n\023STAGE_AUTHORISATION\020\007\022\027\n\023STAG"
-  "E_UNIT_CONFLICT\020\010\022\035\n\031STAGE_SESSION_PREPA"
-  "RATION\020\t2Y\n\010Register\022M\n\010Register\022\037.yoke."
-  "plugin.v1.RegisterRequest\032 .yoke.plugin."
-  "v1.RegisterResponseB<Z:github.com/yoke-p"
-  "roject/yoke/proto/yoke/plugin/v1;pluginv"
-  "1b\006proto3"
+  "rt\022\020\n\010families\030\n \001(\010\"h\n\007Surface\022\024\n\014capab"
+  "ilities\030\001 \003(\t\022\017\n\007streams\030\002 \003(\t\022\020\n\010comman"
+  "ds\030\003 \003(\t\022\017\n\007queries\030\004 \003(\t\022\023\n\013occurrences"
+  "\030\005 \003(\t\"\245\003\n\020RegisterResponse\0229\n\007outcome\030\001"
+  " \001(\0162(.yoke.plugin.v1.RegisterResponse.O"
+  "utcome\022$\n\005stage\030\002 \001(\0162\025.yoke.plugin.v1.S"
+  "tage\022\014\n\004code\030\003 \001(\t\022\017\n\007message\030\004 \001(\t\022\022\n\ns"
+  "ession_id\030\005 \001(\t\022(\n\007granted\030\006 \001(\0132\027.yoke."
+  "plugin.v1.Surface\022)\n\010withheld\030\007 \001(\0132\027.yo"
+  "ke.plugin.v1.Surface\0221\n\theartbeat\030\010 \001(\0132"
+  "\036.yoke.plugin.v1.HeartbeatTerms\"u\n\007Outco"
+  "me\022\027\n\023OUTCOME_UNSPECIFIED\020\000\022\024\n\020OUTCOME_A"
+  "CCEPTED\020\001\022&\n\"OUTCOME_ACCEPTED_WITH_RESTR"
+  "ICTIONS\020\002\022\023\n\017OUTCOME_REFUSED\020\003\"P\n\016Heartb"
+  "eatTerms\022+\n\010interval\030\001 \001(\0132\031.google.prot"
+  "obuf.Duration\022\021\n\ttolerance\030\002 \001(\r*\217\002\n\005Sta"
+  "ge\022\025\n\021STAGE_UNSPECIFIED\020\000\022\024\n\020STAGE_STRUC"
+  "TURAL\020\001\022\022\n\016STAGE_IDENTITY\020\002\022\036\n\032STAGE_ADM"
+  "INISTRATIVE_STATE\020\003\022\030\n\024STAGE_AUTHENTICAT"
+  "ION\020\004\022\027\n\023STAGE_COMPATIBILITY\020\005\022!\n\035STAGE_"
+  "DECLARATION_CONSISTENCY\020\006\022\027\n\023STAGE_AUTHO"
+  "RISATION\020\007\022\027\n\023STAGE_UNIT_CONFLICT\020\010\022\035\n\031S"
+  "TAGE_SESSION_PREPARATION\020\t2Y\n\010Register\022M"
+  "\n\010Register\022\037.yoke.plugin.v1.RegisterRequ"
+  "est\032 .yoke.plugin.v1.RegisterResponseB<Z"
+  ":github.com/yoke-project/yoke/proto/yoke"
+  "/plugin/v1;pluginv1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_yoke_2fplugin_2fv1_2fregister_2eproto_deps[2] = {
   &::descriptor_table_google_2fprotobuf_2fduration_2eproto,
@@ -211,7 +213,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_yoke_2fplugin_2fv1_
 };
 static ::_pbi::once_flag descriptor_table_yoke_2fplugin_2fv1_2fregister_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_yoke_2fplugin_2fv1_2fregister_2eproto = {
-    false, false, 1409, descriptor_table_protodef_yoke_2fplugin_2fv1_2fregister_2eproto,
+    false, false, 1427, descriptor_table_protodef_yoke_2fplugin_2fv1_2fregister_2eproto,
     "yoke/plugin/v1/register.proto",
     &descriptor_table_yoke_2fplugin_2fv1_2fregister_2eproto_once, descriptor_table_yoke_2fplugin_2fv1_2fregister_2eproto_deps, 2, 4,
     schemas, file_default_instances, TableStruct_yoke_2fplugin_2fv1_2fregister_2eproto::offsets,
@@ -306,6 +308,7 @@ RegisterRequest::RegisterRequest(const RegisterRequest& from)
     , decltype(_impl_.sdk_line_){}
     , decltype(_impl_.declared_){nullptr}
     , decltype(_impl_.protocol_){}
+    , decltype(_impl_.families_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
@@ -360,7 +363,9 @@ RegisterRequest::RegisterRequest(const RegisterRequest& from)
   if (from._internal_has_declared()) {
     _this->_impl_.declared_ = new ::yoke::plugin::v1::Surface(*from._impl_.declared_);
   }
-  _this->_impl_.protocol_ = from._impl_.protocol_;
+  ::memcpy(&_impl_.protocol_, &from._impl_.protocol_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.families_) -
+    reinterpret_cast<char*>(&_impl_.protocol_)) + sizeof(_impl_.families_));
   // @@protoc_insertion_point(copy_constructor:yoke.plugin.v1.RegisterRequest)
 }
 
@@ -379,6 +384,7 @@ inline void RegisterRequest::SharedCtor(
     , decltype(_impl_.sdk_line_){}
     , decltype(_impl_.declared_){nullptr}
     , decltype(_impl_.protocol_){0u}
+    , decltype(_impl_.families_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
   _impl_.plugin_.InitDefault();
@@ -449,7 +455,9 @@ void RegisterRequest::Clear() {
     delete _impl_.declared_;
   }
   _impl_.declared_ = nullptr;
-  _impl_.protocol_ = 0u;
+  ::memset(&_impl_.protocol_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.families_) -
+      reinterpret_cast<char*>(&_impl_.protocol_)) + sizeof(_impl_.families_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -544,6 +552,14 @@ const char* RegisterRequest::_InternalParse(const char* ptr, ::_pbi::ParseContex
           uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
           _internal_add_transports(static_cast<::yoke::plugin::v1::Control_Activate_Transport>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool families = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _impl_.families_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -658,6 +674,12 @@ uint8_t* RegisterRequest::_InternalSerialize(
     }
   }
 
+  // bool families = 10;
+  if (this->_internal_families() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_families(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -745,6 +767,11 @@ size_t RegisterRequest::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_protocol());
   }
 
+  // bool families = 10;
+  if (this->_internal_families() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -788,6 +815,9 @@ void RegisterRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const 
   }
   if (from._internal_protocol() != 0) {
     _this->_internal_set_protocol(from._internal_protocol());
+  }
+  if (from._internal_families() != 0) {
+    _this->_internal_set_families(from._internal_families());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -834,8 +864,8 @@ void RegisterRequest::InternalSwap(RegisterRequest* other) {
       &other->_impl_.sdk_line_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(RegisterRequest, _impl_.protocol_)
-      + sizeof(RegisterRequest::_impl_.protocol_)
+      PROTOBUF_FIELD_OFFSET(RegisterRequest, _impl_.families_)
+      + sizeof(RegisterRequest::_impl_.families_)
       - PROTOBUF_FIELD_OFFSET(RegisterRequest, _impl_.declared_)>(
           reinterpret_cast<char*>(&_impl_.declared_),
           reinterpret_cast<char*>(&other->_impl_.declared_));

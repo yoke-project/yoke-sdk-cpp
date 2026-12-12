@@ -1,6 +1,6 @@
 module github.com/yoke-project/yoke/proto
-version v0.8.0
-digest h1:TybjUfUYSeNcdb7ZllrkRNpNPsi53pRRxCIU4TQrsWw=
+version v0.9.0
+digest h1:gXq+24av7KoaoEOiRv+qfqul6gYCU3SrQZrr9YeugYc=
 protoc 3.21.12
 grpc_cpp_plugin 1.51.1
 contracts administrative interface plugin

@@ -388,6 +388,59 @@ void test_the_secret_it_rewrites_is_declared_where_the_suite_names_it() {
     REQUIRE(check::read(path) == "second", "the secret holds ", check::read(path));
 }
 
+// std: yoke-sdk-cpp:the-harness.13
+void test_a_family_is_declared_where_the_suite_names_it_and_offered_and_withdrawn() {
+    struct Unset {
+        ~Unset() { unsetenv("CONFORMANCE_FEATURES"); }
+    } unset;
+    setenv("CONFORMANCE_FEATURES", "max_frame,rewrites", 1);
+    REQUIRE(harness::declaration().manifest().find("family") == std::string::npos,
+            "a suite that does not name families is declared one");
+    setenv("CONFORMANCE_FEATURES", "max_frame,families", 1);
+    auto d = harness::declaration();
+    std::vector<yoke::plugin::Stream> families;
+    for (const auto &st : d.streams) {
+        if (st.family) {
+            families.push_back(st);
+        }
+    }
+    REQUIRE(families.size() == 1 && families[0].instances == 2 && families[0].stops_unwatched,
+            "a suite naming families is not declared one family of two that stops unwatched");
+    const std::string id = families[0].id;
+    REQUIRE(std::any_of(d.capabilities.begin(), d.capabilities.end(),
+                        [&](const auto &c) {
+                            return c.governs.kind == yoke::plugin::Governs::stream && c.governs.id == id;
+                        }),
+            "no capability governs the family");
+    Terms terms;
+    terms.granted.add_streams(id);
+    Channel ch(check::dir(), terms);
+    Suite s(&ch);
+    start(s, ch);
+    struct Step {
+        std::string verb;
+        json args;
+        std::string refusal;
+    };
+    const std::vector<Step> steps = {
+        {"offer", {{"family", id}, {"key", "one"}, {"label", "text/plain"}}, ""},
+        {"offer", {{"family", id}, {"key", "two"}, {"max_frame", 2u << 20}}, "stream.member.max_frame"},
+        {"offer", {{"family", id}, {"key", "one"}}, "stream.member.offered"},
+        {"withdraw", {{"family", id}, {"key", "one"}}, ""},
+        {"withdraw", {{"family", id}, {"key", "one"}}, "stream.member.unknown"},
+    };
+    int n = 0;
+    for (const auto &step : steps) {
+        std::string sid = "d-" + std::to_string(++n);
+        s.write_line(
+            json{{"type", "directive"}, {"id", sid}, {"verb", step.verb}, {"args", step.args}}.dump());
+        json r = s.result_of(sid);
+        std::string refusal = r.contains("refusal") ? r["refusal"].get<std::string>() : "";
+        REQUIRE(!r.is_null() && !r.contains("unrecognised") && refusal == step.refusal, step.verb, " ",
+                step.args.dump(), " answered ", r.dump());
+    }
+}
+
 } // namespace
 
 int main() {
@@ -406,5 +459,7 @@ int main() {
         {"yoke-sdk-cpp:the-harness.11",
          test_a_question_is_observed_with_who_asked_its_deadline_and_its_chain},
         {"yoke-sdk-cpp:the-harness.12", test_the_secret_it_rewrites_is_declared_where_the_suite_names_it},
+        {"yoke-sdk-cpp:the-harness.13",
+         test_a_family_is_declared_where_the_suite_names_it_and_offered_and_withdrawn},
     });
 }
