@@ -789,7 +789,7 @@ void test_a_secret_the_unit_rewrites_is_replaced_in_place() {
     std::ofstream(path) << "first";
     yp::rewrite(path, "second");
     REQUIRE(check::read(path) == "second", "the value is ", check::read(path));
-    struct stat st{};
+    struct stat st {};
     REQUIRE(::stat(path.c_str(), &st) == 0 && (st.st_mode & 0777) == 0600, "the value's mode is not 0600");
     int entries = 0;
     for ([[maybe_unused]] const auto &e : fs::directory_iterator(dir)) {
